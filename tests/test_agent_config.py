@@ -83,23 +83,24 @@ def test_infographic_authoring_delegates_to_the_shared_skill():
     )
 
 
-def test_infographic_delivery_keeps_png_masters_and_uses_webp_in_markdown():
+def test_infographic_delivery_keeps_png_sources_and_uses_avif_in_markdown():
     images = ROOT / "docs" / "images"
     readme = (ROOT / "README.md").read_text()
     guide = (ROOT / "docs" / "INFOGRAPHICS.md").read_text()
 
     for stem in ("starship-staging-infographic", "starship-staging-infographic-640w"):
         png = images / f"{stem}.png"
-        webp = images / f"{stem}.webp"
-
         assert png.exists(), f"{png.name} is the archival or source raster"
-        assert webp.exists(), f"{webp.name} is the browser delivery raster"
-        assert webp.stat().st_size <= 260_000, f"{webp.name} exceeds the delivery ceiling"
 
-    assert "(docs/images/starship-staging-infographic-640w.webp)" in readme
-    assert "](docs/images/starship-staging-infographic.webp)" in readme
+    avif = images / "starship-staging-infographic.avif"
+    assert avif.exists(), f"{avif.name} is the browser delivery raster"
+    assert avif.stat().st_size <= 150_000, f"{avif.name} exceeds the delivery ceiling"
+    assert not list(images.glob("starship-staging-infographic*.webp"))
+
+    assert "(docs/images/starship-staging-infographic.avif)" in readme
+    assert "](docs/images/starship-staging-infographic.avif)" in readme
     assert "(images/starship-staging-infographic.png)" in guide
-    assert "(images/starship-staging-infographic.webp)" in guide
+    assert "(images/starship-staging-infographic.avif)" in guide
 
 
 def test_the_readme_call_to_action_keeps_text_outside_raster_filters():

@@ -14,7 +14,7 @@ Update the narrowest layer that owns a change. After changing the physics input,
 
 ## Prerequisite
 
-Regeneration, refinement or conversion requires mbackschat's [`infographic-bytebytego-style` skill](https://github.com/mbackschat/coding-setup/tree/main/skills/infographic-bytebytego-style) from the [`coding-setup` repository](https://github.com/mbackschat/coding-setup). Make the skill available to the generating agent before using this file; it owns content mapping, layout selection, prompt compilation, visual QA and deterministic WebP delivery.
+Regeneration, refinement or conversion requires mbackschat's [`infographic-bytebytego-style` skill](https://github.com/mbackschat/coding-setup/tree/main/skills/infographic-bytebytego-style) from the [`coding-setup` repository](https://github.com/mbackschat/coding-setup). Make the skill available to the generating agent before using this file; it owns content mapping, layout selection, prompt compilation, visual QA and verified AVIF delivery.
 
 This is an authoring-only dependency. It is not required to install, run, test, build or deploy Starship Physics Lab.
 
@@ -43,7 +43,7 @@ The reader should leave with three ideas:
 ### Visual contract
 
 - Use case: `infographic-diagram`.
-- Deliverables: a full-resolution PNG archival master, a full-dimension WebP delivery sibling, the existing deterministic 640-pixel PNG thumbnail and its WebP delivery sibling.
+- Deliverables: a full-resolution PNG archival master, a full-dimension AVIF delivery sibling and the retained 640-pixel PNG source thumbnail.
 - Canvas: portrait, approximately 2:3, with one continuous white sheet, a thin rounded black outer border and six stacked sections.
 - Header: large bold left-aligned title with a short colored vertical rule; no introductory paragraph.
 - Section system: black pill-shaped headers, one job per panel and a clear top-to-bottom reading order.
@@ -182,13 +182,12 @@ Footer: **Source: Golem.de article + independent Starship Physics Lab model**
 ## Generation record
 
 - Accepted archival master: [starship-staging-infographic.png](images/starship-staging-infographic.png)
-- Accepted browser derivative: [starship-staging-infographic.webp](images/starship-staging-infographic.webp)
-- README thumbnail source: [starship-staging-infographic-640w.png](images/starship-staging-infographic-640w.png)
-- README delivery thumbnail: [starship-staging-infographic-640w.webp](images/starship-staging-infographic-640w.webp)
+- Accepted browser derivative: [starship-staging-infographic.avif](images/starship-staging-infographic.avif)
+- Retained reduced PNG: [starship-staging-infographic-640w.png](images/starship-staging-infographic-640w.png)
 - Generation mode: built-in image generation, followed by one targeted correction.
-- Accepted dimensions: 1024 × 1536 pixels for the PNG and WebP.
-- WebP delivery: the 1024 × 1536 derivative is 196,344 bytes and the 640 × 960 thumbnail is 143,656 bytes. Both were generated through the shared skill's deterministic 200,000-byte target, decoded at their source dimensions and verified below its 260,000-byte ceiling.
-- Provenance: retain the PNG as the archival master; the WebP derivative does not carry the PNG's embedded C2PA Content Credentials manifest and must be signed separately if derivative provenance becomes a requirement.
+- Accepted dimensions: 1024 × 1536 pixels for the PNG and AVIF.
+- AVIF delivery: the full-resolution derivative is 96,791 bytes. The shared skill encoded the untouched PNG at quality 55, speed 0 and YUV444, decoded it at the source dimensions, measured DSSIM 0.00450725 against the original and verified it below the 0.006 quality ceiling and 150,000-byte delivery ceiling.
+- Provenance: retain the PNG as the archival master; the AVIF derivative does not carry the PNG's embedded C2PA Content Credentials manifest and must be signed separately if derivative provenance becomes a requirement.
 - QA history: the first render omitted recovery propellant from both orbital-mass compositions. The accepted correction added it so the visible parts agree with the ≈300 t total. Preserve that correction in every regeneration.
 
 ### Compiled regeneration prompt — 2026-09-02
@@ -223,7 +222,7 @@ Avoid: no copied composition, logo, wordmark, watermark, gradients, blurred shad
 3. Save new candidates non-destructively with a `-v2`, `-v3` suffix unless replacement was explicitly requested.
 4. Inspect the full-size raster and thumbnail for every label, number, unit, equation, proportion, arrow, section order and conclusion.
 5. Refine one defect at a time and preserve the canvas, layout, palette, icon family, title placement and unaffected content.
-6. Accept the PNG as the archival master only after the complete poster passes QA, then let the shared skill create and verify its WebP sibling deterministically.
+6. Accept the PNG as the archival master only after the complete poster passes QA, then let the shared skill create and verify its AVIF sibling.
 
 ### Current acceptance checklist
 
@@ -234,4 +233,4 @@ Avoid: no copied composition, logo, wordmark, watermark, gradients, blurred shad
 - [ ] The poster reports article confirmations and corrections together without loaded language.
 - [ ] The conclusion, units and smallest labels remain legible at README display size.
 - [ ] No unauthorized logo, watermark, copied illustration or unsupported claim appears.
-- [ ] The WebP sibling decodes, preserves the PNG dimensions and is no larger than 260,000 bytes.
+- [ ] The AVIF sibling decodes, preserves the PNG dimensions, has DSSIM no greater than 0.006 and is no larger than 150,000 bytes.
