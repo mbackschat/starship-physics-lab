@@ -18,9 +18,9 @@ This infographic condenses the article's argument and the independent review int
 
 For the full background and analysis, read the [physics reference](docs/physics-reference.md); for interactive exploration, [open the lab](https://mbackschat.github.io/starship-physics-lab/).
 
-[![Why Starship's payload hinges on staging](docs/images/starship-staging-infographic-640w.png)](docs/images/starship-staging-infographic.png)
+[![Why Starship's payload hinges on staging](docs/images/starship-staging-infographic-640w.webp)](docs/images/starship-staging-infographic.webp)
 
-[How to reproduce this infographic](docs/reproducing-starship-infographic.md)
+[How to reproduce this infographic](docs/INFOGRAPHICS.md)
 
 *Click the infographic for the full-resolution version.*
 

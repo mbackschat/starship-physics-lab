@@ -66,19 +66,40 @@ def test_every_link_in_a_skill_resolves(skill: Path):
     assert not broken, f"{skill} links to files that do not exist: {broken}"
 
 
-def test_the_infographic_skill_does_not_bundle_its_reference_images():
-    """The written visual system must travel without one developer's Desktop."""
-    skill = ROOT / ".claude" / "skills" / "bytebytego-infographic"
-    text = "\n".join(path.read_text() for path in skill.rglob("*.md"))
-    bundled_images = [
-        path
-        for path in skill.rglob("*")
-        if path.suffix.lower() in {".gif", ".jpeg", ".jpg", ".png", ".webp"}
-    ]
+def test_infographic_authoring_delegates_to_the_shared_skill():
+    guide = ROOT / "docs" / "INFOGRAPHICS.md"
+    local_skill = ROOT / ".claude" / "skills" / "bytebytego-infographic"
+    shared_skill = (
+        "https://github.com/mbackschat/coding-setup/tree/main/"
+        "skills/infographic-bytebytego-style"
+    )
 
-    assert "/Users/" not in text
-    assert "Desktop/ByteByteGo" not in text
-    assert bundled_images == []
+    assert not local_skill.exists(), (
+        "project-specific facts belong in the guide, not a duplicate skill"
+    )
+    assert guide.exists(), "the shared skill still needs the project's factual generation input"
+    assert shared_skill in guide.read_text(), (
+        "the optional authoring dependency must be discoverable"
+    )
+
+
+def test_infographic_delivery_keeps_png_masters_and_uses_webp_in_markdown():
+    images = ROOT / "docs" / "images"
+    readme = (ROOT / "README.md").read_text()
+    guide = (ROOT / "docs" / "INFOGRAPHICS.md").read_text()
+
+    for stem in ("starship-staging-infographic", "starship-staging-infographic-640w"):
+        png = images / f"{stem}.png"
+        webp = images / f"{stem}.webp"
+
+        assert png.exists(), f"{png.name} is the archival or source raster"
+        assert webp.exists(), f"{webp.name} is the browser delivery raster"
+        assert webp.stat().st_size <= 260_000, f"{webp.name} exceeds the delivery ceiling"
+
+    assert "(docs/images/starship-staging-infographic-640w.webp)" in readme
+    assert "](docs/images/starship-staging-infographic.webp)" in readme
+    assert "(images/starship-staging-infographic.png)" in guide
+    assert "(images/starship-staging-infographic.webp)" in guide
 
 
 def test_the_readme_call_to_action_keeps_text_outside_raster_filters():
