@@ -43,7 +43,7 @@ The reader should leave with three ideas:
 ### Visual contract
 
 - Use case: `infographic-diagram`.
-- Deliverables: a full-resolution PNG archival master, a full-dimension AVIF delivery sibling and the retained 640-pixel PNG source thumbnail.
+- Deliverables: a full-resolution PNG archival master and a full-dimension AVIF delivery sibling.
 - Canvas: portrait, approximately 2:3, with one continuous white sheet, a thin rounded black outer border and six stacked sections.
 - Header: large bold left-aligned title with a short colored vertical rule; no introductory paragraph.
 - Section system: black pill-shaped headers, one job per panel and a clear top-to-bottom reading order.
@@ -183,7 +183,6 @@ Footer: **Source: Golem.de article + independent Starship Physics Lab model**
 
 - Accepted archival master: [starship-staging-infographic.png](images/starship-staging-infographic.png)
 - Accepted browser derivative: [starship-staging-infographic.avif](images/starship-staging-infographic.avif)
-- Retained reduced PNG: [starship-staging-infographic-640w.png](images/starship-staging-infographic-640w.png)
 - Generation mode: built-in image generation, followed by one targeted correction.
 - Accepted dimensions: 1024 × 1536 pixels for the PNG and AVIF.
 - AVIF delivery: the full-resolution derivative is 96,791 bytes. The shared skill encoded the untouched PNG at quality 55, speed 0 and YUV444, decoded it at the source dimensions, measured DSSIM 0.00450725 against the original and verified it below the 0.006 quality ceiling and 150,000-byte delivery ceiling.
@@ -220,7 +219,7 @@ Avoid: no copied composition, logo, wordmark, watermark, gradients, blurred shad
 1. Run `review-physics` before changing any factual value or provenance label.
 2. Regenerate from the complete compiled prompt; do not ask image generation to read source documents or infer missing physics.
 3. Save new candidates non-destructively with a `-v2`, `-v3` suffix unless replacement was explicitly requested.
-4. Inspect the full-size raster and thumbnail for every label, number, unit, equation, proportion, arrow, section order and conclusion.
+4. Inspect the full-size raster and its README-size rendering for every label, number, unit, equation, proportion, arrow, section order and conclusion.
 5. Refine one defect at a time and preserve the canvas, layout, palette, icon family, title placement and unaffected content.
 6. Accept the PNG as the archival master only after the complete poster passes QA, then let the shared skill create and verify its AVIF sibling.
 

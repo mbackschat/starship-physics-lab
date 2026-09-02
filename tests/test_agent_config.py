@@ -83,14 +83,14 @@ def test_infographic_authoring_delegates_to_the_shared_skill():
     )
 
 
-def test_infographic_delivery_keeps_png_sources_and_uses_avif_in_markdown():
+def test_infographic_delivery_keeps_png_master_and_uses_avif_in_markdown():
     images = ROOT / "docs" / "images"
     readme = (ROOT / "README.md").read_text()
     guide = (ROOT / "docs" / "INFOGRAPHICS.md").read_text()
 
-    for stem in ("starship-staging-infographic", "starship-staging-infographic-640w"):
-        png = images / f"{stem}.png"
-        assert png.exists(), f"{png.name} is the archival or source raster"
+    png = images / "starship-staging-infographic.png"
+    assert png.exists(), f"{png.name} is the archival raster"
+    assert not (images / "starship-staging-infographic-640w.png").exists()
 
     avif = images / "starship-staging-infographic.avif"
     assert avif.exists(), f"{avif.name} is the browser delivery raster"
