@@ -106,6 +106,8 @@ The distribution provides both `rocketry` and `labbook`, including the rocket da
 
 `studies/` is what the project **worked out**. [`docs/knowledge/`](docs/knowledge/) is what it **looked up**: compiled pages on the vehicles, engines, flights and concepts, each citing dated captures in [`raw/`](raw/) that are never edited, so recapturing a source later shows exactly which numbers moved.
 
+The [completed-launch evidence data](data/launch-examples.yaml) keeps dated outcomes, sourced capacity claims and missing inputs available independently of calibrated vehicle presets. Referenced library flights retain ownership of their manifest and outcomes.
+
 The part that makes this worth keeping rather than bookmarking: a page states the values it stands behind, and **the test suite fails if the rocket library disagrees with them**, naming the field and both numbers. If an operator restates a figure and only one of the two places is updated, the build goes red. Every page also carries an expiry date, and a weekly job files a single GitHub issue listing whatever is due a recheck, closing it again when nothing is.
 
 The schema is [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) with two extensions; the design and the reasoning are in [docs/knowledge-base.md](docs/knowledge-base.md).

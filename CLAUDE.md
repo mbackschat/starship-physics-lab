@@ -153,6 +153,8 @@ Cross-references between chapters are links, not prose. A reference to a chapter
 
 **`data/`** is the rocket library as editable YAML. **Adding or changing a rocket is a data change, never a code change.** `Library._check_references()` fails at load time if a stage names an unknown engine or a vehicle names an unknown stage.
 
+`data/launch-examples.yaml` holds dated completed-launch reference snapshots, including vehicles without calibrated presets. `labbook.launches` validates them and resolves any `flight_number` through the existing flight record for date, manifest, trajectory and stage outcomes. Capability claims carry their own orbit, recovery mode, variant and source; never substitute one for delivered cargo. The file is shipped with the other data in wheels and browser mounts. It is not a flight schedule.
+
 That extends to observations. `data/flights.yaml` holds what was measured, the model holds what was predicted, and the app plots one against the other. A flight that has not happened yet sits there as a row of nulls so its absence is visible rather than silently omitted. When a new flight lands, recording it must mean editing one YAML row: **if it means editing Python, the abstraction is wrong and that is the thing to fix.**
 
 ### Modelling limits are declared, not remembered

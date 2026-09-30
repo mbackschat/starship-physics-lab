@@ -20,7 +20,18 @@ generated: {by: codex, at: 2026-09-30T00:00:00Z}
 status: stable
 stale_after: 2026-12-31
 provenance: published
-feeds: []
+feeds:
+- target: data/launch-examples.yaml#pallas1_debut
+  asserts:
+    date: 2026-09-01
+    payload_t: null
+    capacity_claims:
+    - low_t: 5.0
+      high_t: 7.0
+      destination: LEO; altitude/inclination unspecified
+      recovery: Not specified for this market-capability range
+      variant: Pallas-1; optional upper-stage configuration not resolved by this claim
+      source: https://www.galactic-energy.cn/index.php/En/Show/cid/24/aid/276
 ---
 
 # Pallas-1
@@ -33,4 +44,4 @@ The baseline is a two-stage kerosene/oxygen rocket with seven CQ-50 engines on t
 
 The operator's September 22 account describes satellite separation, upper-stage propellant management, pressurization and engine precooling associated with preparation for a second ignition, then passivation and deorbit. Preparation is not a report of an actual second engine firing. Upper-stage disposal also supplies no evidence of booster recovery.
 
-**Include in the knowledge base; defer a simulation preset.** It adds a modern kerolox comparison to the methalox recovery candidates and avoids implying that all new reusable vehicles choose methane. However, the operator's gross mass and market payload claims do not supply the per-stage masses and efficiencies needed for calibration. The debut's cargo mass is not established by the reviewed operator report. No numerical feed is claimed, and recovery targets are not recorded as demonstrated capability.
+**Include in the knowledge base; defer a simulation preset.** It adds a modern kerolox comparison to the methalox recovery candidates and avoids implying that all new reusable vehicles choose methane. However, the operator's gross mass and market payload claims do not supply the per-stage masses and efficiencies needed for calibration. The debut's cargo mass is not established by the reviewed operator report. Its feed supplies a dated launch reference snapshot; no calibrated vehicle preset is claimed, and recovery targets remain distinct from demonstrated capability.

@@ -28,7 +28,27 @@ generated: {by: codex, at: 2026-09-30T00:00:00Z}
 status: stable
 stale_after: 2026-11-30
 provenance: published
-feeds: []
+feeds:
+- target: data/launch-examples.yaml#zhuque3_y2
+  asserts:
+    date: 2026-08-19
+    payload_t: null
+    capacity_claims:
+    - low_t: 21.3
+      destination: 450 km LEO; inclination unspecified
+      recovery: Expendable
+      variant: Current B-engine product configuration
+      source: https://www.landspace.com/product.html?mao=1
+    - low_t: 18.3
+      destination: 450 km LEO; inclination unspecified
+      recovery: Downrange landing
+      variant: Current B-engine product configuration
+      source: https://www.landspace.com/product.html?mao=1
+    - low_t: 12.5
+      destination: 450 km LEO; inclination unspecified
+      recovery: Return to launch site
+      variant: Current B-engine product configuration
+      source: https://www.landspace.com/product.html?mao=1
 ---
 
 # Zhuque-3
@@ -53,4 +73,4 @@ The [operator Y2 report](https://www.landspace.com/news-detail.html?itemid=76) c
 
 ## Why it matters here
 
-**Include in the knowledge base; prioritize further research before a simulation preset.** It is a useful comparison for methalox propulsion, steel structures and the cost of downrange versus launch-site recovery. The sources lack a supported stage dry/propellant mass split, a current complete engine-performance set and the mass of the satellite actually flown. No numerical library feed is claimed until those gaps and the mission frame are resolved.
+**Include in the knowledge base; prioritize further research before a simulation preset.** It is a useful comparison for methalox propulsion, steel structures and the cost of downrange versus launch-site recovery. The sources lack a supported stage dry/propellant mass split, a current complete engine-performance set and the mass of the satellite actually flown. Its feed supplies a dated launch reference snapshot. A numerical vehicle-model feed awaits those inputs and a comparable mission frame.

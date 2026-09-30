@@ -14,6 +14,7 @@ distribution are asserted here rather than trusted.
 
 import re
 import subprocess
+import sys
 import tomllib
 import zipfile
 from pathlib import Path
@@ -70,6 +71,26 @@ def test_an_installed_package_finds_its_data_where_the_finders_look(shipped: set
     """
     assert "rocketry/data/engines.yaml" in shipped
     assert "labbook/assets/logo.svg" in shipped
+
+
+def test_launch_examples_load_from_the_wheel_without_a_checkout(wheel, tmp_path: Path):
+    wheel.extractall(tmp_path)
+    code = (
+        f"import sys; sys.path.insert(0, {str(tmp_path)!r}); "
+        "from rocketry.library import load; "
+        "from labbook.launches import load_examples; "
+        "examples = load_examples(load()); "
+        "assert len(examples) >= 1; "
+        "assert any(item.key == 'spectrum_f2' for item in examples)"
+    )
+    result = subprocess.run(
+        [sys.executable, "-I", "-c", code],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 def test_the_authoring_tooling_stays_out_of_the_reader_s_download(shipped: set[str]):

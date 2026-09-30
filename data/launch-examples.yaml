@@ -1,0 +1,101 @@
+# Dated evidence snapshots, not a schedule. Library flights own their manifests.
+starship_f14:
+  name: Starship Flight 14
+  reviewed: 2026-09-30
+  flight_number: 14
+  variant: Block 3; B21 / S41
+  observed: Orbital delivery and contact with all deployed satellites; early ship return after an engine issue.
+  claimed: The reusable Block 3 payload claim is a capability target, not this flight's documented cargo mass.
+  estimated: Historical satellite averages and rounded press figures give conditional cargo estimates; neither is a measured manifest.
+  unknown: Actual propellant loads, ship dry mass and maximum reusable capacity.
+  sources:
+    - https://www.spacex.com/launches/starship-flight-14
+    - https://www.golem.de/news/spacex-starship-erreicht-orbit-mit-triebwerksausfaellen-2609-213504.html
+  knowledge_path: docs/knowledge/flights/flight-14.md
+  experiment_chapter: 7
+
+spectrum_f2:
+  name: Spectrum qualification flight
+  reviewed: 2026-09-30
+  date: 2026-09-05
+  payload_t: null
+  variant: Spectrum; two-stage propane/oxygen launcher, second flight
+  payload_description: Customer payloads; documented total mass unavailable
+  destination: Orbit reached; exact reference orbit not established in these notes
+  recovery: Expendable mission; no recovered stage
+  observed: Orbit reached from Andøya; Isar's September 9 update confirms release of all customer payloads.
+  claimed: Advertised LEO and sun-synchronous capacities refer to capability, not the qualification mission's flown mass.
+  capacity_claims:
+    - low_t: 1.0
+      destination: LEO; altitude/inclination unspecified
+      recovery: Expendable
+      variant: Spectrum
+      source: https://www.esa.int/Enabling_Support/Space_Transportation/First_contracts_kick_off_European_Launcher_Challenge
+  estimated: No cargo-mass estimate is substituted for the missing manifest.
+  unknown: Qualification cargo mass, stage mass splits and complete performance inputs needed for a model preset.
+  sources:
+    - https://isaraerospace.com/mission-updates-overview
+    - https://www.golem.de/news/isar-aerospace-spectrum-rakete-zeigt-erfolgreichen-qualifikationsflug-2609-212691.html
+  knowledge_path: docs/knowledge/vehicles/spectrum.md
+  experiment_chapter: 12
+
+zhuque3_y2:
+  name: Zhuque-3 Y2
+  reviewed: 2026-09-30
+  date: 2026-08-19
+  payload_t: null
+  variant: Zhuque-3 Y2; methane/oxygen, steel stages; separate from B-engine product specifications
+  payload_description: Honghu-03; documented satellite mass unavailable
+  destination: Orbital delivery; exact reference orbit not established in these notes
+  recovery: First stage landed downrange on land; reflight not established by this mission
+  observed: Honghu-03 deployed and first-stage landing completed, according to LandSpace's Y2 report.
+  claimed: Current product payload claims specify different recovery modes and a B-engine configuration; they do not describe Y2's flown cargo.
+  capacity_claims:
+    - low_t: 21.3
+      destination: 450 km LEO; inclination unspecified
+      recovery: Expendable
+      variant: Current B-engine product configuration
+      source: https://www.landspace.com/product.html?mao=1
+    - low_t: 18.3
+      destination: 450 km LEO; inclination unspecified
+      recovery: Downrange landing
+      variant: Current B-engine product configuration
+      source: https://www.landspace.com/product.html?mao=1
+    - low_t: 12.5
+      destination: 450 km LEO; inclination unspecified
+      recovery: Return to launch site
+      variant: Current B-engine product configuration
+      source: https://www.landspace.com/product.html?mao=1
+  estimated: Reported recovered capacities and gross masses disagree; an unmatched orbit or variant cannot settle the difference.
+  unknown: Satellite mass, stage mass splits, complete flown engine performance and evidence of reflight.
+  sources:
+    - https://www.landspace.com/news-detail.html?itemid=76
+    - https://www.landspace.com/product.html?mao=1
+  knowledge_path: docs/knowledge/vehicles/zhuque-3.md
+  experiment_chapter: 5
+
+pallas1_debut:
+  name: Pallas-1 orbital debut
+  reviewed: 2026-09-30
+  date: 2026-09-01
+  payload_t: null
+  variant: Pallas-1 kerosene/oxygen baseline; optional upper stage is a separate configuration
+  payload_description: Documented total cargo mass unavailable in the reviewed operator report
+  destination: Operator reports prescribed orbit; exact reference orbit not established in these notes
+  recovery: Booster not recovered on this flight; upper-stage disposal reported
+  observed: Orbital insertion on the debut; follow-up describes satellite separation, passivation and deorbit.
+  claimed: Recovery and repeated reuse are development objectives, not demonstrated outcomes of this debut.
+  capacity_claims:
+    - low_t: 5.0
+      high_t: 7.0
+      destination: LEO; altitude/inclination unspecified
+      recovery: Not specified for this market-capability range
+      variant: Pallas-1; optional upper-stage configuration not resolved by this claim
+      source: https://www.galactic-energy.cn/index.php/En/Show/cid/24/aid/276
+  estimated: Preparation associated with a second ignition does not establish an actual second engine firing.
+  unknown: Cargo mass, stage mass splits and propulsion inputs needed for a model preset.
+  sources:
+    - https://www.galactic-energy.cn/index.php/En/Show/cid/24/aid/276
+    - https://www.galactic-energy.cn/index.php/En/Show/cid/24/aid/277
+  knowledge_path: docs/knowledge/vehicles/pallas-1.md
+  experiment_chapter: 5

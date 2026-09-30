@@ -13,9 +13,9 @@ A page here is something the project **looked up**. Something it **worked out** 
 | [vehicles/falcon-9.md](vehicles/falcon-9.md) | The calibration reference. Published numbers the model has to reproduce | `stages.yaml#falcon9_stage1`, `stages.yaml#falcon9_stage2`, `vehicles.yaml#falcon9_droneship` |
 | [vehicles/ariane-6.md](vehicles/ariane-6.md) | The counter-example, and the vehicle the model admits it cannot represent honestly | `stages.yaml#ariane6_ulpm`, `stages.yaml#ariane6_core`, `stages.yaml#ariane6_boosters`, `vehicles.yaml#ariane_64` |
 | [vehicles/saturn-v.md](vehicles/saturn-v.md) | Best payload fraction ever flown, and what reuse costs against it | `vehicles.yaml#saturn_v` |
-| [vehicles/spectrum.md](vehicles/spectrum.md) | Orbital European small launcher; missing inputs keep it out of the simulator | |
-| [vehicles/zhuque-3.md](vehicles/zhuque-3.md) | Demonstrated downrange recovery; current and proposed variants kept separate | |
-| [vehicles/pallas-1.md](vehicles/pallas-1.md) | Successful orbital debut; recovery remains a development objective | |
+| [vehicles/spectrum.md](vehicles/spectrum.md) | Orbital European small launcher; missing inputs keep it out of the simulator | `launch-examples.yaml#spectrum_f2` |
+| [vehicles/zhuque-3.md](vehicles/zhuque-3.md) | Demonstrated downrange recovery; current and proposed variants kept separate | `launch-examples.yaml#zhuque3_y2` |
+| [vehicles/pallas-1.md](vehicles/pallas-1.md) | Successful orbital debut; recovery remains a development objective | `launch-examples.yaml#pallas1_debut` |
 
 ## Engines
 
@@ -30,7 +30,7 @@ A page here is something the project **looked up**. Something it **worked out** 
 |---|---|---|
 | [flights/flight-12.md](flights/flight-12.md) | First Block 3 flight. First working satellites, and a source conflict about them | `flights.yaml#12` |
 | [flights/flight-13.md](flights/flight-13.md) | First operational deployment. The relight that weighs the ship | `flights.yaml#13` |
-| [flights/flight-14.md](flights/flight-14.md) | First orbital delivery; cargo mass and maximum capacity remain unknown | `flights.yaml#14` |
+| [flights/flight-14.md](flights/flight-14.md) | First orbital delivery; cargo mass and maximum capacity remain unknown | `flights.yaml#14`, `launch-examples.yaml#starship_f14` |
 
 ## Concepts
 

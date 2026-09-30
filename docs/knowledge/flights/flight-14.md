@@ -29,6 +29,9 @@ status: stable
 stale_after: 2026-10-31
 provenance: published
 feeds:
+  - target: data/launch-examples.yaml#starship_f14
+    asserts:
+      flight_number: 14
   - target: data/flights.yaml#14
     asserts:
       date: 2026-09-28
@@ -62,3 +65,5 @@ Golem reports an approximately 262 × 275 km orbit reaching latitudes near 30°;
 These conditional masses exceed the model's default capacity at the article's dry-mass assumption. That is a reason to investigate the mass, orbit, propellant loads and recovery reserves, rather than describe the flight as confirming the article or silently retune the library. The [separate postflight study](../../../studies/flight-14-comparison/finding.md) assesses the August prediction without rewriting it.
 
 The specific question in chapter 7 remains unresolved: **can the modelled reusable Block 3 configuration carry 100 t?** Orbital delivery has now been established, but its maximum reusable cargo capacity and the ship's dry mass have not.
+
+The completed-launch reference page reads the date, manifest, trajectory and stage outcomes from this flight's existing data row. Its dated contextual claims remain separate from modelled capacity.

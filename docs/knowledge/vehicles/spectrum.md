@@ -32,7 +32,17 @@ generated: {by: codex, at: 2026-09-30T00:00:00Z}
 status: stable
 stale_after: 2026-12-31
 provenance: published
-feeds: []
+feeds:
+- target: data/launch-examples.yaml#spectrum_f2
+  asserts:
+    date: 2026-09-05
+    payload_t: null
+    capacity_claims:
+    - low_t: 1.0
+      destination: LEO; altitude/inclination unspecified
+      recovery: Expendable
+      variant: Spectrum
+      source: https://www.esa.int/Enabling_Support/Space_Transportation/First_contracts_kick_off_European_Launcher_Challenge
 ---
 
 # Spectrum
@@ -51,4 +61,4 @@ BR describes the first flight's ending as planned. Isar's [investigation](https:
 
 **Include in the knowledge base; defer a simulation preset.** Spectrum adds a European small-launch example and a different propellant choice to the teaching material. Orbit insertion is now observed, making it more than a proposed launcher. Its mission niche also prevents treating every small rocket as a scaled-down competitor for bulk Starlink launches.
 
-The reviewed sources do not provide a supported dry/propellant mass split for both stages, flight-average specific impulses or a measured qualification cargo mass. Filling those gaps just to reproduce an advertised payload would assume the answer. A preset needs those inputs and a stated reference orbit first. No entry is added to `data/` and this page claims no numerical feed.
+The reviewed sources do not provide a supported dry/propellant mass split for both stages, flight-average specific impulses or a measured qualification cargo mass. Filling those gaps just to reproduce an advertised payload would assume the answer. A preset needs those inputs and a stated reference orbit first. No vehicle preset is added. This page feeds the dated completed-launch reference snapshot, not a numerical vehicle model.
