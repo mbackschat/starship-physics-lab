@@ -91,6 +91,36 @@ for column, (section, chapters) in zip(
             chapter_card(entry)
 
 st.divider()
+st.subheader("From models to launches")
+st.markdown(
+    """
+Use the lab to explore why rockets stage, what recovery costs and how a change
+in mass changes the cargo they can carry. Then ask what a real launch tells us
+about those assumptions.
+
+**Recent launch evidence, checked on 30 September 2026:**
+
+- [Starship Flight 14](https://www.spacex.com/launches/starship-flight-14)
+  delivered satellites to orbit. Its maximum reusable payload remains unresolved.
+- [Spectrum's second flight](https://isaraerospace.com/mission-updates-overview)
+  delivered its customer payloads. An orbital debut establishes delivery, not
+  the advertised payload limit or a sustained launch rate.
+- [Zhuque-3's orbital launch and landing](https://english.news.cn/20260819/ffd1899a335a4819b4bb87e12443d4f1/c.html)
+  demonstrated booster recovery. Landing and flying the same stage again are
+  separate milestones.
+
+For upcoming flights, look for the cargo mass and destination, the recovery
+mode, and whether recovered hardware actually flies again. Those observations
+answer different questions; a launch date alone does not settle them.
+"""
+)
+compare, recover = st.columns(2)
+with compare:
+    chapter_link(12)
+with recover:
+    chapter_link(5)
+
+st.divider()
 st.subheader("A worked example runs through all of it")
 st.markdown(
     f"""
@@ -99,11 +129,13 @@ carries far less payload than claimed. Its physics turned out to be sound: of th
 in chapter 10, almost all reproduce independently.
 
 But the argument rests on one number nobody outside SpaceX knows: **how much the
-ship itself weighs**. The rocket equation fixes roughly
-{formatter.format(296.0, Quantity.MASS)} arriving in orbit no matter what.
+ship itself weighs**. At modelled capacity, the chosen
+mission budget and recovery reserves put roughly
+{formatter.format(296.0, Quantity.MASS)} in orbit.
 Whether {formatter.format(38.0, Quantity.MASS)} or
 {formatter.format(100.0, Quantity.MASS)} of that is cargo depends only on how
-heavy the ship is.
+heavy the ship is under those assumptions. A lighter test load can shut its
+engines down earlier and arrive with more propellant still aboard.
 
 So this app does not tell you the answer. It hands you the slider.
 """

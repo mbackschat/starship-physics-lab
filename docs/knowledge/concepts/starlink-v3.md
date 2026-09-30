@@ -13,6 +13,14 @@ sources:
     resource: ../../../raw/2026-08-16-wikipedia-starship-flight-13.md
     title: Starship flight test 13
     last_modified: 2026-08-16
+  - id: spacex-f14
+    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    title: SpaceX Flight 14 operator recap
+    last_modified: 2026-09-30
+  - id: ars-f14
+    resource: ../../../raw/2026-09-30-ars-starship-flight-14.md
+    title: Ars Technica Flight 14 report
+    last_modified: 2026-09-30
 
 generated: { by: claude-opus-5, at: 2026-08-16T00:00:00Z }
 
@@ -40,19 +48,19 @@ The satellite Starship exists to launch, and the unit that makes its payload mea
 | [13](../flights/flight-13.md) | 20 operational | 34,100 kg | **1.705 t** |
 | [12](../flights/flight-12.md) | 22 (20 simulators + 2 working) | 37,500 kg | 1.705 t |
 
-The two agree to four significant figures. Neither flight published a unit mass, so two independent totals landing on the same quotient is the only corroboration available, and it is reasonably strong: 22 × 1.705 = 37.51 t against a stated 37.5 t.
+The quotients are consistent, but that does not establish independent weighing: the totals could share an underlying mass assumption. Flight 12 also carried simulators and working satellites of disputed type. This is an arithmetic consistency check, not a current satellite specification.
 
 Marked `derived` rather than `published` for exactly this reason. It is arithmetic on published totals, not a specification.
 
 ## Why it matters more than it looks
 
-Flight 14 is the first orbital attempt. What will be reported from it is a **satellite count**, not a payload mass. This number is what converts one into the other, and therefore what makes the [pre-registered prediction](../../../studies/flight-14-prediction/finding.md) checkable at all.
+**[Flight 14](../flights/flight-14.md) delivered 26 satellites to orbit.** Its operator recap does not state their mass. Reusing the historical average would imply about 44.3 t, while Ars's rounded estimate would imply about 52 t. Those are conditional estimates, not a measured manifest; the flight's `payload_t` remains null.
 
-At 1.705 t, the model's range of predictions spans 22 satellites (if the ship weighs 220 t) to 116 (if it weighs 85 t). That is a wide enough spread that a satellite count alone will discriminate between the estimates.
+The earlier statement that satellite count alone would discriminate between dry-mass estimates was too strong. A known delivered mass gives a lower bound on capability; a lightly loaded test flight cannot establish maximum capability. The [postflight study](../../../studies/flight-14-comparison/finding.md) applies that distinction to the [pre-registration](../../../studies/flight-14-prediction/finding.md).
 
 ## What would weaken this
 
-**A change in the satellite itself.** If V3 is revised between flights, or if Flight 14 carries a different variant, this figure silently stops applying and every payload derived from a count is wrong. The two flights agreeing tells us the mass was stable across May and July 2026; it says nothing about later.
+**A change in the satellite itself.** Revisions or variant differences would invalidate applying an earlier average to a later satellite count. Consistent historical quotients do not prove stable masses across flights or establish the current variant's mass.
 
 Recheck the moment a flight reports a count and a mass that do not divide to 1.705.
 

@@ -2,7 +2,7 @@
 
 Verified physics, data and models behind the German article ["SpaceX: Wie das Starship den Kampf gegen die Physik verliert"](https://www.golem.de/news/spacex-wie-das-starship-den-kampf-gegen-die-physik-verliert-2608-211916.html), published by Golem.de on **14 August 2026** (local copy: `~/Downloads/starship-article.md`).
 
-**This document was verified on 16 August 2026, two days after publication.** The article is current, but the situation is moving fast: Flight 14 is expected before the end of August 2026 and will be the first orbital attempt and the first ship tower-catch attempt. See [Live context](#9-live-context-as-of-16-august-2026), which is the section to re-check before every work session.
+**The original arithmetic verification is dated 16 August 2026, two days after publication. Live context was updated on 30 September 2026 after Flight 14 delivered satellites to orbit.** That milestone does not establish maximum reusable payload or ship dry mass. See [Live context](#9-live-context-as-of-30-september-2026) and the [postflight comparison](../studies/flight-14-comparison/finding.md); the original prediction remains preserved.
 
 This is not a translation. It is a rewrite in my own words, with every number recomputed independently, every factual claim checked against sources, and every model written down in the form the visualisation app needs. How the app is built, and the decisions behind it, are in [CLAUDE.md](../CLAUDE.md).
 
@@ -379,7 +379,7 @@ Ordered by how much they matter for the app.
 
 **Starship's dry mass is unpublished, and it is the entire argument.**
 
-The rocket equation fixes the mass arriving in orbit almost independently of what that mass consists of. With 1600 t of propellant, Isp 365 s and 6609 m/s of Δv, the mass in orbit is `1600 / (e^(6609/3581) − 1) = 300 t`. Full stop. Everything else is bookkeeping inside that 300 t:
+At the modelled capacity boundary, the rocket equation fixes the arriving mass almost independently of what that mass consists of. With 1600 t of propellant consumed, Isp 365 s and 6609 m/s of engine-produced Δv, the final mass is `1600 / (e^(6609/3581) − 1) = 300 t`. The table divides that simplified capacity boundary into dry mass, residual propellant and payload. It does not predict the insertion mass of every test flight: a lighter cargo can reach its target after consuming less propellant.
 
 | Assumed ship dry mass | Residual propellant | Payload |
 |---|---|---|
@@ -421,9 +421,9 @@ The correct constant is `g0 · ln2 = 9.80665 × 0.6931 = 6.798 m/s²`, giving **
 |---|---|---|---|---|---|
 | Space Shuttle | 2030 t | 27.5 t | 1.35 % | 105.5 t (orbiter + payload) | 26 % |
 | Starship (article model) | 5850 t | 40 t | 0.68 % | 300 t | 13 % |
-| Starship (Flight 13 actual) | 5850 t | 34.1 t | 0.58 % | ~300 t | 11 % |
+| Flight 13 cargo with article-model masses | 5850 t | 34.1 t | 0.58 % | ~300 t assumed | 11 % assumed |
 
-In absolute tonnes, Flight 13's 34.1 t beat the Shuttle's 27.5 t. The fair statements are: the Shuttle delivered about **twice the payload per tonne of rocket**, and, strikingly, **both vehicles put almost exactly the same fraction of their liftoff mass into orbit (5.2 % vs 5.1 %)**. The difference is entirely in how much of that arriving mass is useful cargo rather than vehicle. This reframing is better than the article's and belongs in the app.
+Flight 13 was suborbital: its reported 34.1 t cargo was not delivered to orbit, and its total arriving mass was not measured. The Shuttle's orbital cargo and the Starship article-model capacity therefore cannot be treated as two observed deliveries. Within the article model, the Shuttle's payload fraction is about twice Starship's, while the arriving fractions are similar (5.2 % versus 5.1 %). That comparison illustrates how vehicle mass consumes an arriving-mass budget; it does not validate the assumed Starship masses.
 
 ### C6: Falcon 9 first stage propellant
 
@@ -730,7 +730,7 @@ Additional integration-level assertion: the full Starship stack model must produ
 
 Ranked by how much they change a beginner's mental model.
 
-1. **The mass arriving in orbit is fixed by the rocket equation; only its composition is negotiable.** 300 t arrives regardless. Whether that is 40 t or 100 t of payload depends purely on how heavy the ship itself is. Slider on dry mass, payload updates live. This is the article's whole argument in one control.
+1. **At capacity, the arriving mass budget leaves less cargo room for a heavier ship.** With the simplified model's fixed propellant consumption and velocity budget, about 300 t arrives. Whether 40 t or 100 t is payload depends on ship dry mass and reserves. A lightly loaded flight need not consume the same propellant or arrive at that boundary. Slider on dry mass, payload updates live.
 
 2. **Exponential cost of speed.** The doubling ladder: 1, 3, 7, 15 tonnes of propellant for 1×, 2×, 3×, 4× the velocity. Show it as a growing tank next to a linear speed bar.
 
@@ -752,44 +752,33 @@ Ranked by how much they change a beginner's mental model.
 
 ---
 
-## 9. Live context as of 16 August 2026
+## 9. Live context as of 30 September 2026
 
-The article is two days old and already sits on the edge of a change. Re-check this section before each work session.
+### Flight 14 has delivered satellites to orbit
 
-### Flight 14, expected late August 2026
+[SpaceX's operator recap](https://www.spacex.com/launches/starship-flight-14) confirms the first orbital delivery on **28 September 2026**. The [compiled Flight 14 page](knowledge/flights/flight-14.md) owns the sourced outcome and the [flight library](../data/flights.yaml) records the flown mission. Both stages splashed down; the August tower-catch intention was superseded before launch.
 
-Announced by Musk on SpaceX's first earnings call as a public company (4 August 2026) and corroborated by an FCC filing. Three firsts on one flight:
+**Cargo mass remains unpublished.** Satellite count and a historical average do not constitute a measured manifest. The flight is recorded as orbital with an unknown payload mass, rather than assigning a conditional estimate published provenance. Its low-inclination orbit, actual burn margins and splashdown profile must be checked before it can be compared to reusable capacity.
 
-1. **First orbital attempt.** Flights 1 to 13 were all deliberately suborbital. Flight 13 was described as "a controlled suborbital trajectory designed to fall just short of orbit".
-2. **First tower catch of the ship.** Pending regulatory approval.
-3. **Booster returns to the launch site**, per the FCC filing.
-4. **Operational Starlink V3 satellites deployed to orbit**, not simulators and not a suborbital toss.
+### What this changes about the case study
 
-**Why this matters for the app.** Flight 14 will produce the first direct measurement of what Starship actually delivers to a real orbit. That single data point either supports or refutes the article's ~40 t estimate against SpaceX's 100 t claim, and it lands right in the middle of the app's central chapter.
+Orbital delivery is established; maximum reusable payload remains unresolved. The first orbital test load does not confirm the article's ceiling or refute the operator's larger capacity claim. The [postflight study](../studies/flight-14-comparison/finding.md) assesses the [unchanged pre-registration](../studies/flight-14-prediction/finding.md) and explains why its numerical comparisons remain unscored.
 
-The app must therefore be built so this is a **data update, not a code change**: an `observed_flights` table in the YAML library with payload mass, achieved velocity, inclination and altitude per flight, rendered as points against the model's prediction curve. Add Flight 14 as an empty row now so its absence is visible.
+The almost fixed orbital total in the dry-mass sweep is a **capacity-boundary result under a chosen mission budget and recovery reserves**. It is not a guaranteed insertion mass for a lightly loaded flight that can cut off early with additional propellant aboard. The earlier statement that the first orbital flight would settle dry mass from its payload alone was too strong. No physics input or golden number was changed on the strength of this flight.
 
-Also note that a successful ship catch would remove one of the article's implicit assumptions, that the ship must carry landing propellant for a soft water landing, and would give the first real evidence on landing propellant reserves.
+### Other launchers worth tracking
 
-### Known flight record relevant to the model
+- [Spectrum](knowledge/vehicles/spectrum.md) has reached orbit; it adds a European small-launch and propane-propulsion example.
+- [Zhuque-3](knowledge/vehicles/zhuque-3.md) has demonstrated downrange booster recovery; it informs the recovery comparison without establishing routine reuse costs.
+- [Pallas-1](knowledge/vehicles/pallas-1.md) has completed its orbital debut; first-stage recovery remains a development step.
+- **New Glenn and Long March 10B** remain relevant existing library comparisons. Their current calibration and recovery evidence need separate sourced pages.
+- **RFA One, Miura 5, MaiaSpace, Long March 12A/12B, Hyperbola-3 and Tianlong-3** appear in the reviewed roundups. Funding, proposed flights and design intentions do not supply the missing calibration inputs, so they remain research candidates rather than new presets. The reported Vikram-1 success and Kairos development likewise do not justify expanding the model from this source set.
 
-| Flight | Date | Payload | Trajectory | Booster | Ship |
-|---|---|---|---|---|---|
-| 12 | 2026 | 22 Starlink V3 simulators, 37.5 t | Suborbital | Flipped after separation, most engines failed, hit the Gulf at 1450 km/h | — |
-| 13 | 24 Jul 2026 | 20 Starlink V3 satellites, 34.1 t | Suborbital by design, ~500 km/h short of orbit | Boostback ended early, landing burn relit only 10 of 13 engines, destroyed on impact | Softest splashdown yet, stayed intact and operational after tipping over. Raptor relight at T+38:58 |
-| 14 | late Aug 2026 (planned) | Starlink V3, operational | **First orbital attempt** | RTLS | **First tower catch attempt** |
-
-Flight 13's stage separation was at T+2:21, SECO at T+8:05, splashdown at T+1:05:21.
-
-### Other current context worth carrying into the app
-
-- **Long March 10B, 10 July 2026.** China caught an orbital-class first stage at sea in a pretensioned cable net on the recovery ship *Linghangzhe*, using four hooks and no landing legs. Second nation ever to recover an orbital-class booster, first anywhere to do it with a net. This is direct evidence for the article's central recommendation, a nautical return rather than a return-to-launch-site burn, and it happened five weeks before the article was published.
-- **Starship V4, 2027.** 42 Raptors total, ~142 m stacked, 4050 t booster, 2300 t ship, 300 tf per engine as a stretch goal (~10 000 tf liftoff thrust, roughly 3× Saturn V). SpaceX targets 200+ t to LEO fully reusable. See [3.8](#38-the-v4-stretch-the-articles-sharpest-prediction) for what the physics says about that.
-- **Cadence claim.** Musk stated on the same earnings call an expectation of "at least one flight a day" within a year. Worth having in the app as a claim to test against the article's economic argument, but out of scope for the physics.
+The new vehicle pages document why presets are deferred: gross mass and advertised capacity alone do not provide per-stage dry masses, propellant loads, current engine efficiencies and comparable mission frames. Do not tune invented stage inputs to make the advertised capacities reproduce.
 
 ### Standing instruction
 
-Any number in this document tagged **E** (estimated) or **contested** is a candidate for replacement by measurement. When new flight data arrives, update [section 5](#5-reference-data) and re-run the golden-number tests. If a golden number moves, that is information, not a bug, but it must be a deliberate, recorded change.
+A new flight is an observation, not permission to retune the model. Preserve pre-registrations, record unknown quantities as unknown, and compare masses only after checking orbit, vehicle configuration and recovery assumptions. Any estimated or contested input remains a candidate for replacement by sourced evidence; run calibration and golden checks when one changes.
 
 ---
 

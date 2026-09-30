@@ -57,8 +57,8 @@ It gives a total of **242 to 259 t** for the ship at that moment. Turning that i
 
 20 operational Starlink V3 satellites massing 34,100 kg gives **1.705 t per unit**.
 
-That figure reproduces [Flight 12](flight-12.md)'s 37,500 kg for 22 units exactly, which is the only corroboration available, since no unit mass has been published. It is what converts an observed satellite count on a future flight into a payload mass, and therefore what makes Flight 14 measurable at all.
+That average is arithmetically consistent with [Flight 12](flight-12.md)'s mixed payload total. It is not an independent current specification: shared assumptions, simulators and disputed satellite types limit the comparison. [Flight 14](flight-14.md)'s satellite count therefore does not establish its cargo mass. See the [unit-mass page](../concepts/starlink-v3.md) for the conditional estimates.
 
 ## Still not orbit
 
-Like every flight before it, this one was placed deliberately short of orbital velocity, about 500 km/h below. No Starship has yet delivered a payload to a real orbit, which is why the payload question remains open.
+Like every flight before it, this one was placed deliberately short of orbital velocity, about 500 km/h below. At the time, no Starship had delivered a payload to orbit. [Flight 14](flight-14.md) subsequently did so; its unpublished cargo mass and unmatched recovery profile leave maximum reusable payload unresolved.

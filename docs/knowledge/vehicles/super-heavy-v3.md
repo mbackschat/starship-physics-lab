@@ -84,4 +84,4 @@ Ascent has not been the problem. Recovery has.
 
 ## What would change this page
 
-A published dry mass, which would move this from `estimated` to `published`. Or Flight 14's booster returning to the launch site successfully, which would be the first Block 3 recovery and the first demonstration that the boostback budget above is right.
+A published dry mass would move this from `estimated` to `published`. A future Block 3 return and recovery would provide evidence for its boostback budget. [Flight 14](../flights/flight-14.md) instead used a planned splashdown and intentional propellant-depletion test; it did not establish that the modelled tower-return reserve is correct.

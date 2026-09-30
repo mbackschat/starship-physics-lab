@@ -133,7 +133,7 @@ st.plotly_chart(
         mode=chart_mode,
         title="The same rocket, under every published belief about its weight",
         subtitle=(
-            "The dotted line is what arrives in orbit. It barely moves. "
+            "At modelled capacity, the dotted line is what arrives in orbit. "
             "Everything saved on the ship becomes cargo instead."
         ),
     ),
@@ -169,17 +169,14 @@ st.markdown(
 why(
     "Why does the total reaching orbit not change?",
     """
-Because the rocket equation does not care what the mass is made of.
+This curve solves for the most cargo that reaches the chosen mission target,
+using the model's propellant loads and reserves. Under those assumptions, the
+rocket equation constrains the total arriving mass: a lighter ship leaves
+more of it available for cargo.
 
-Given the propellant Starship carries, its engines, and the speed it has to
-reach, the arithmetic fixes the mass that arrives. Whether that mass is mostly
-vehicle or mostly cargo is a question about construction, not about physics.
-
-Which is why this argument is not really about rockets. Everyone agrees on the
-equation. The disagreement is entirely about one unpublished number, and the
-difference between the highest and lowest credible value for it is the
-difference between a rocket that revolutionises spaceflight and one that
-does not.
+That total is a model result at capacity. A lighter test load can reach its
+target sooner and arrive with more unused propellant, so the curve does not
+predict the total mass on every flight.
 """,
 )
 
@@ -194,9 +191,17 @@ Musk stated 200 tonnes for a prototype in 2019, before its heat shield, fins and
 header tanks. Getting from there to 165 tonnes while adding all of that is a
 large engineering achievement, and SpaceX has not claimed it publicly.
 
-**Flight 14 will settle it.** It is the first orbital attempt, expected within
-weeks, and it will deploy real satellites to a real orbit. That is a direct
-measurement of the number this whole chapter is arguing about.
+**Flight 14 delivered 26 satellites to orbit on 28 September 2026.**
+That establishes orbital delivery. SpaceX has not published their total cargo
+mass, and neither stage was recovered for reuse. This flight does not establish
+the maximum payload of the reusable configuration modelled above.
+
+The question remains: can that configuration carry 100 tonnes? Answering it
+needs a documented cargo mass and comparable orbit and recovery reserves.
+A test load alone cannot tell us how much more the rocket could have carried.
+
+[SpaceX's flight recap](https://www.spacex.com/launches/starship-flight-14)
+records the outcome and early return after an engine issue.
 """,
 )
 

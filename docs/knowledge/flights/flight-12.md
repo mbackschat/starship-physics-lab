@@ -46,4 +46,4 @@ The composition is therefore best stated as 20 mass simulators plus 2 working sa
 
 ## What it contributes
 
-At [Flight 13](flight-13.md)'s unit mass of 1.705 t, 22 units come to 37.51 t, which reproduces the published 37,500 kg exactly. Two flights agreeing on a figure neither of them published is the strongest evidence available for the Starlink V3 unit mass, and that number is what makes Flight 14's payload measurable from a satellite count.
+At [Flight 13](flight-13.md)'s inferred average of 1.705 t, 22 units come to 37.51 t, consistent with the reported total. This does not prove independent weighing or a current unit specification, especially for this mixed payload. [Flight 14](flight-14.md)'s cargo mass remains unpublished despite its known satellite count.

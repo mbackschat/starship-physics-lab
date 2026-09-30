@@ -1,0 +1,62 @@
+---
+type: Flight
+title: Starship Flight 14
+description: First orbital satellite delivery, with unpublished cargo mass and no recovered stages.
+tags: [starship, flight-test, block-3, starlink, orbital]
+sources:
+  - id: spacex-f14
+    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    title: SpaceX Flight 14 operator recap
+    last_modified: 2026-09-30
+  - id: golem-f14
+    resource: ../../../raw/2026-09-30-golem-starship-flight-14.md
+    title: Golem Flight 14 report and evening update
+    last_modified: 2026-09-30
+  - id: ars-f14
+    resource: ../../../raw/2026-09-30-ars-starship-flight-14.md
+    title: Ars Technica orbital delivery report
+    last_modified: 2026-09-30
+  - id: golem-plan
+    resource: ../../../raw/2026-09-30-golem-starship-preflight.md
+    title: Revised preflight plan, both pages
+    last_modified: 2026-09-30
+  - id: spiegel-f14
+    resource: ../../../raw/2026-09-30-spiegel-starship-falcon9.md
+    title: SPIEGEL analysis of orbital delivery and Falcon 9 transition
+    last_modified: 2026-09-30
+generated: {by: codex, at: 2026-09-30T00:00:00Z}
+status: stable
+stale_after: 2026-10-31
+provenance: published
+feeds:
+  - target: data/flights.yaml#14
+    asserts:
+      date: 2026-09-28
+      date_precision: day
+      payload_t: null
+      payload_description: 26 operational Starlink V3 satellites; total cargo mass unpublished
+      reached_orbit: true
+      trajectory: low Earth orbit, reported approximately 262 x 275 km at about 30 degrees
+      max_velocity_kmh: null
+      provenance: published
+---
+
+# Flight 14
+
+**Starship delivered satellites to orbit for the first time on 28 September 2026.** SpaceX's [operator recap](https://www.spacex.com/launches/starship-flight-14), read directly in a browser, confirms the date and deployment of all 26 Starlink V3 satellites. The September 29 date supplied during ingest does not match the launch date. B21 and S41 were the flown vehicles.
+
+## What flew
+
+Both stages were scheduled to splash down; the earlier tower-catch intention in the August capture was superseded. The ship lost a vacuum engine during ascent, compensated with a longer burn of its other engines, and reached orbit after a separate sea-level-engine relight. It later deorbited early and splashed down north of Hawaii. It broke apart after splashdown; no stage returned for reuse.
+
+SpaceX says the booster exhausted its main-tank oxygen during the planned boostback test and deliberately activated flight termination after landing-burn shutdown. Its destruction must not be described as evidence of an unplanned terminal failure. The recap distinguishes engines that shut down during ascent from engines that did not relight; secondary reports' simple failure counts obscure that distinction.
+
+Golem reports an approximately 262 × 275 km orbit reaching latitudes near 30°; Ars gives about 276 km altitude. Their insertion-burn durations differ slightly. Keep these as approximate reporting rather than exact orbital elements or measured thrust histories. SpaceX's page still lists the original approximate timeline, including the long coast that was curtailed: planned event times are not observed telemetry.
+
+## What remains unmeasured
+
+**SpaceX's recap supplies a satellite count, not a cargo mass.** Applying the historical [Starlink V3 unit estimate](../concepts/starlink-v3.md) would give about 44.3 t. Ars's rounded unit estimate would instead imply about 52 t. Neither establishes the current satellites' mass, nor that this was a maximum load. `payload_t` therefore remains null while `reached_orbit` is true; a successful flight does not make every field known.
+
+These conditional masses exceed the model's default capacity at the article's dry-mass assumption. That is a reason to investigate the mass, orbit, propellant loads and recovery reserves, rather than describe the flight as confirming the article or silently retune the library. The [separate postflight study](../../../studies/flight-14-comparison/finding.md) assesses the August prediction without rewriting it.
+
+The specific question in chapter 7 remains unresolved: **can the modelled reusable Block 3 configuration carry 100 t?** Orbital delivery has now been established, but its maximum reusable cargo capacity and the ship's dry mass have not.

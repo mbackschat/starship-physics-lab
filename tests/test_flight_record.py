@@ -1,16 +1,6 @@
-"""Recording an observation must be a data change, never a code change.
+"""Observed flights remain usable even when their cargo mass is unpublished."""
 
-CLAUDE.md promises this and `data/flights.yaml` is written on the strength of
-it: a flight that has not happened sits there as a row of nulls, waiting. The
-promise has never been tested, because no flight has happened since the file was
-written.
-
-So it is tested here against the row that is actually waiting. Flight 14 is the
-first orbital attempt and will produce the first real measurement of what
-Starship delivers, which is the number the whole case study turns on. Finding
-out on the day that it needs a schema change would be finding out too late.
-"""
-
+import datetime as dt
 import shutil
 from pathlib import Path
 
@@ -35,7 +25,7 @@ OBSERVED = {
     "provenance": "published",
     "source": "Placeholder for the test. Not a prediction and not a claim.",
 }
-"""A plausible flown Flight 14, invented purely to exercise the schema.
+"""An invented future flight used purely to exercise the schema.
 
 Deliberately unremarkable. The point is that the fields fit, not that these are
 the numbers; the real prediction is pre-registered in
@@ -45,33 +35,36 @@ studies/flight-14-prediction/ and this must never be mistaken for it.
 
 @pytest.fixture
 def flown(tmp_path: Path):
-    """A copy of the library with Flight 14 filled in as though it had flown."""
+    """A copy of the library with a new observation added using only YAML."""
     data = tmp_path / "data"
     shutil.copytree(ROOT / "data", data)
 
     flights_file = data / "flights.yaml"
     flights = yaml.safe_load(flights_file.read_text())
-    fourteen = next(entry for entry in flights if entry["number"] == 14)
-    fourteen.update(OBSERVED)
-    fourteen.pop("note", None)
+    number = max(entry["number"] for entry in flights) + 1
+    flights.append({"number": number, "vehicle": "starship_v3", **OBSERVED})
     flights_file.write_text(yaml.safe_dump(flights, sort_keys=False))
 
     load.cache_clear()
     library = load(data)
-    yield library
+    yield library, number
     load.cache_clear()
 
 
-def test_the_waiting_row_exists_and_is_marked_unflown():
-    # If this ever fails, the row was filled in for real and this whole file
-    # should be replaced by a study comparing predicted against observed.
+def test_flight_14_records_orbital_delivery_without_inventing_a_payload_mass():
     flight = load().flight(14)
-    assert not flight.has_flown, "Flight 14 has flown; retire this test and write the study"
+    assert flight.has_flown
+    assert flight.date == dt.date(2026, 9, 28)
+    assert flight.reached_orbit is True
     assert flight.payload_t is None
+    assert "26" in flight.payload_description
+    assert flight.booster_outcome is not None
+    assert flight.ship_outcome is not None
 
 
 def test_a_flown_flight_needs_only_the_yaml(flown):
-    flight = flown.flight(14)
+    library, number = flown
+    flight = library.flight(number)
     assert flight.has_flown
     assert flight.payload_t == pytest.approx(40.9)
     assert flight.reached_orbit is True
@@ -81,14 +74,16 @@ def test_a_flown_flight_needs_only_the_yaml(flown):
 def test_the_rest_of_the_library_still_loads_around_it(flown):
     # A new observation must not disturb anything else. The cross-reference
     # check runs at load time, so reaching this line already proves a lot.
-    assert len(flown.vehicles) >= 10
-    assert flown.flight(13).has_flown
-    result = analyse(flown, "starship_v3")
+    library, _ = flown
+    assert len(library.vehicles) >= 10
+    assert library.flight(14).has_flown
+    result = analyse(library, "starship_v3")
     assert result.total_delta_v > 0
 
 
 def test_the_flight_record_stays_in_order(flown):
-    numbers = [flight.number for flight in flown.flights]
+    library, _ = flown
+    numbers = [flight.number for flight in library.flights]
     assert numbers == sorted(numbers)
 
 

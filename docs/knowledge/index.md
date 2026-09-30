@@ -13,6 +13,9 @@ A page here is something the project **looked up**. Something it **worked out** 
 | [vehicles/falcon-9.md](vehicles/falcon-9.md) | The calibration reference. Published numbers the model has to reproduce | `stages.yaml#falcon9_stage1`, `stages.yaml#falcon9_stage2`, `vehicles.yaml#falcon9_droneship` |
 | [vehicles/ariane-6.md](vehicles/ariane-6.md) | The counter-example, and the vehicle the model admits it cannot represent honestly | `stages.yaml#ariane6_ulpm`, `stages.yaml#ariane6_core`, `stages.yaml#ariane6_boosters`, `vehicles.yaml#ariane_64` |
 | [vehicles/saturn-v.md](vehicles/saturn-v.md) | Best payload fraction ever flown, and what reuse costs against it | `vehicles.yaml#saturn_v` |
+| [vehicles/spectrum.md](vehicles/spectrum.md) | Orbital European small launcher; missing inputs keep it out of the simulator | |
+| [vehicles/zhuque-3.md](vehicles/zhuque-3.md) | Demonstrated downrange recovery; current and proposed variants kept separate | |
+| [vehicles/pallas-1.md](vehicles/pallas-1.md) | Successful orbital debut; recovery remains a development objective | |
 
 ## Engines
 
@@ -27,6 +30,7 @@ A page here is something the project **looked up**. Something it **worked out** 
 |---|---|---|
 | [flights/flight-12.md](flights/flight-12.md) | First Block 3 flight. First working satellites, and a source conflict about them | `flights.yaml#12` |
 | [flights/flight-13.md](flights/flight-13.md) | First operational deployment. The relight that weighs the ship | `flights.yaml#13` |
+| [flights/flight-14.md](flights/flight-14.md) | First orbital delivery; cargo mass and maximum capacity remain unknown | `flights.yaml#14` |
 
 ## Concepts
 
@@ -41,13 +45,15 @@ The physics, in the order it builds. These back the chapters rather than the lib
 | [concepts/reuse.md](concepts/reuse.md) | What coming home costs, paid uphill | |
 | [concepts/propellant-choices.md](concepts/propellant-choices.md) | Kerolox, methalox, hydrolox, and why the most efficient loses | |
 | [concepts/reentry-and-scaling.md](concepts/reentry-and-scaling.md) | The square-cube law, and the exponent that swings V4 by nine | |
-| [concepts/starlink-v3.md](concepts/starlink-v3.md) | The 1.705 t unit mass that turns a satellite count into a payload figure | `flights.yaml#12`, `flights.yaml#13` |
+| [concepts/starlink-v3.md](concepts/starlink-v3.md) | Historical unit-mass estimate and why Flight 14's cargo mass remains unknown | `flights.yaml#12`, `flights.yaml#13` |
+| [concepts/launch-evidence.md](concepts/launch-evidence.md) | What launches prove, their physical consequences and evidence to watch on upcoming flights | |
 
 ## Not yet covered
 
 Gaps worth filling, in rough order of value to the app:
 
-- **Flight 14**, once it flies. The [prediction is already pre-registered](../../studies/flight-14-prediction/finding.md) and the page is ready to be written the day it happens.
+- **Flight 14's cargo and insertion masses**, plus its actual propellant loads and recovery margins. The [postflight comparison](../../studies/flight-14-comparison/finding.md) identifies why the [pre-registration](../../studies/flight-14-prediction/finding.md) cannot yet be judged against a matched measurement.
+- **Simulation inputs for Spectrum, Zhuque-3 and Pallas-1.** Their pages record orbital flight evidence; stage mass splits, current propulsion performance and mission frames need sourcing before presets can be calibrated honestly.
 - **The Space Shuttle**, whose boosters burn in parallel like Ariane 64's. It reproduced its published payload to within 6 % while being flown as something it was not, which is why `modelling_limits` exists at all.
 - **New Glenn and Long March 10B**, both discussed in the source article, neither yet given a page.
 - **Starship V4**, currently reasoned about only in [studies/v4-scaling](../../studies/v4-scaling/finding.md).

@@ -59,21 +59,34 @@
 
 - number: 14
   vehicle: starship_v3
-  date: null
-  date_precision: planned late August 2026
+  date: 2026-09-28
+  date_precision: day
   payload_t: null
-  payload_description: Operational Starlink V3 satellites
-  reached_orbit: null
-  trajectory: first orbital attempt
+  payload_description: 26 operational Starlink V3 satellites; total cargo mass unpublished
+  reached_orbit: true
+  trajectory: low Earth orbit, reported approximately 262 x 275 km at about 30 degrees
   max_velocity_kmh: null
-  booster_outcome: null
-  ship_outcome: null
-  provenance: announced
+  booster_outcome: >
+    Splashed down in the Gulf after boostback and landing burns. Flight
+    termination deliberately triggered after landing-burn shutdown, per SpaceX.
+  ship_outcome: >
+    Reached orbit, deployed all 26 satellites, deorbited early after an ascent
+    vacuum-engine shutdown, and splashed down north of Hawaii. Broke apart
+    after splashdown; neither stage recovered for reuse.
+  provenance: published
   source: >
-    Musk on the SpaceX earnings call, 4 August 2026; FCC filing.
+    SpaceX Flight 14 operator recap; Golem and Ars Technica postflight reports,
+    retrieved 2026-09-30. See docs/knowledge/flights/flight-14.md.
   note: >
-    NOT YET FLOWN. Three firsts on one flight: first orbital attempt, first ship
-    tower catch, booster returning to the launch site. This will produce the
-    first direct measurement of what Starship delivers to a real orbit, which
-    is the number the whole payload argument turns on. Fill this row in when it
-    flies; no code should need to change.
+    B21 and S41. First orbital Starship delivery. The launch was September 28,
+    not September 29. The earlier tower-catch plan was superseded by planned
+    splashdowns for both stages. SpaceX confirms the satellite count but not
+    the cargo mass, so payload_t remains null. Extrapolating the earlier
+    1.705 t unit estimate gives 44.33 t; Ars quotes about 2 t per satellite,
+    implying about 52 t. Neither is a published manifest or demonstrated
+    maximum capacity. Do not calibrate dry mass from this count alone.
+
+    Golem reports an 18 s insertion burn and a 262 x 275 km orbit; Ars reports
+    19 s and about 276 km. SpaceX's approximate timeline is the preflight plan,
+    including a roughly ten-hour duration that was not flown. No planned
+    timeline or unframed speed estimate is entered as observed telemetry.

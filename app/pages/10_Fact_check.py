@@ -123,13 +123,18 @@ chapter_link(7)
 why(
     "What would change these conclusions?",
     """
-A measurement. Flight 14 is the first orbital attempt and will deploy real
-satellites to a real orbit, which is a direct reading of the number this whole
-argument turns on.
+Flight 14 delivered 26 satellites to orbit on 28 September 2026, then returned
+early after an engine issue. SpaceX has not published the total cargo mass;
+neither stage was recovered for reuse. This establishes orbital delivery,
+but does not measure maximum payload for the reusable configuration.
 
-The library is built so that arrives as a data change rather than a code change:
-one row in `data/flights.yaml`, and every chart that plots predictions against
-observations updates itself.
+A documented cargo mass beyond the model's ceiling on a comparable mission
+would challenge it. A smaller test load cannot confirm that ceiling or pin
+the ship's empty weight. The observed flight is recorded in the library;
+its unknown cargo mass remains unknown.
+
+[SpaceX's recap](https://www.spacex.com/launches/starship-flight-14)
+describes what flew, separately from the original mission plan.
 """,
 )
 

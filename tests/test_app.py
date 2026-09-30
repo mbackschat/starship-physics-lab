@@ -70,6 +70,25 @@ def test_home_runs():
     assert any("Starship Physics Lab" in block.value for block in app.title)
 
 
+def test_home_qualifies_the_capacity_boundary_for_real_launches():
+    app = run(ENTRYPOINT)
+    text = " ".join(block.value for block in app.markdown)
+    assert "At modelled capacity" in text
+    assert "mission budget and recovery reserves" in text
+    assert "no matter what" not in text
+    assert "maximum reusable payload" in text
+
+
+@pytest.mark.parametrize("chapter", ["7_The_payload_question.py", "10_Fact_check.py"])
+def test_case_study_distinguishes_orbital_delivery_from_capacity(chapter):
+    app = run(APP / "pages" / chapter)
+    text = " ".join(block.value for block in app.markdown)
+    assert "Flight 14 delivered" in text
+    assert "maximum payload" in text
+    assert "will settle it" not in text
+    assert "will deploy real" not in text
+
+
 def test_every_page_is_discovered():
     assert len(PAGES) >= 2
 

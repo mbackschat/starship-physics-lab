@@ -5,9 +5,10 @@ argument, not general mechanics. Kept out of the page files because it is the
 part of the app most likely to be quoted back at somebody, and it should
 therefore be tested rather than assembled inline.
 
-The honesty rule this module exists to enforce: the mass arriving in orbit is
-fixed by the rocket equation and does not move. Only its composition is up for
-debate, and the input that decides the composition is unpublished.
+The dry-mass sweep solves capacity at a fixed mission budget and recovery
+reserves: its arriving mass changes little, while its cargo share changes
+substantially. It does not predict insertion mass for arbitrary test loads;
+see studies/flight-14-comparison/finding.md.
 """
 
 from collections.abc import Iterable

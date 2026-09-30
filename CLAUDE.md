@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-An interactive rocket physics explorer, served as a static site that runs Python in the reader's browser. [README.md](README.md) is the human-facing pitch; this file is the working brief.
+An interactive rocket physics explorer, served as a static site that runs Python in the reader's browser. Its purpose is to explain rocket models and compare them with launch evidence; the original Golem article is one case study, not the boundary of the project. Keep and extend the lab with supported physics and vehicle inputs. [README.md](README.md) is the human-facing pitch; this file is the working brief.
 
 ## Commands
 
@@ -183,6 +183,8 @@ The project's stance is physics first, verdict last. Chapters 1 to 5 teach mecha
 - A payload result is shown as a **range across the plausible dry-mass span**, never as a single number, with both the article's estimate and the operator's claim marked on it.
 - The fact-check chapter reports the article's **errors as well as its confirmations**, by name.
 - **No loaded language in any string.** "Starship's dry mass is disputed" ships; "Starship is objectively bad" does not.
+
+**Orbital delivery does not measure maximum payload.** A flown mission can have `reached_orbit: true` and `payload_t: null` when only satellite count is published. Do not turn a historical unit-mass estimate into a measured manifest, or infer dry mass from a test load without checking capacity, orbit and recovery assumptions. [Flight 14](docs/knowledge/flights/flight-14.md) exposed both traps; its [postflight comparison](studies/flight-14-comparison/finding.md) preserves the pre-registration and states what remains untested.
 
 ### Numbers from different sources are not comparable until you check that they measure the same thing
 

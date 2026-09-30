@@ -8,11 +8,15 @@
 
 ## Why this exists
 
-I read [an article on Golem.de](https://www.golem.de/news/spacex-wie-das-starship-den-kampf-gegen-die-physik-verliert-2608-211916.html) arguing that Starship carries far less payload than SpaceX claims. It is genuinely informative and its physics looks sound, but looking sound is not the same as being checked. I wanted to recompute every number in it myself and find out.
+This lab explains rocket physics through models you can change and launches you can compare with them. Explore staging, propulsion, ascent losses and recovery; separate what a flight demonstrated from a vehicle's advertised limits. Starship's payload is one worked case study within that broader investigation.
 
-Doing that needs a model. And once the model existed, leaving it as a pile of one-off scripts seemed a waste, because the interesting part is not any single answer: it is watching an answer move when you change an assumption. So it became a lab to play around in.
+It began with [an article on Golem.de](https://www.golem.de/news/spacex-wie-das-starship-den-kampf-gegen-die-physik-verliert-2608-211916.html) arguing that Starship carries far less payload than SpaceX claims. Recomputing its numbers produced a model, and the useful part became watching an answer move when you change an assumption.
+
+**The question remains relevant after Flight 14.** On 28 September 2026 Starship delivered satellites to orbit for the first time. SpaceX has not published their total cargo mass, and neither stage returned for reuse, so this does not settle whether the reusable configuration can carry 100 tonnes. The [postflight comparison](studies/flight-14-comparison/finding.md) separates that milestone from maximum capacity and assesses the preserved [August prediction](studies/flight-14-prediction/finding.md).
 
 This is not a lecture with sliders bolted on. Every number on every page runs through a real, tested physics engine. Move one and watch it propagate.
+
+The [launch evidence guide](docs/knowledge/concepts/launch-evidence.md) connects recent Starship, Spectrum, Zhuque-3 and Pallas-1 flights to the physics and explains what to look for on upcoming missions. Their new [vehicle records](docs/knowledge/index.md) broaden the reference material; simulation presets require supported stage inputs and a comparable mission before their outputs can be trusted.
 
 This infographic condenses the article's argument and the independent review into one path, from the rocket equation to the unresolved payload question.
 
@@ -40,7 +44,7 @@ No install, no sign-up, no server. The whole thing runs in your browser.
 
 [![The payload question](docs/images/payload-question.png)](https://mbackschat.github.io/starship-physics-lab/)
 
-*Chapter 7, the one the app was built for. The dotted line is the mass reaching orbit: it barely moves, because the rocket equation fixes it. The falling line is how much of that is cargo. Every published estimate of Starship's empty weight is marked, and they disagree by enough to change the answer from 37 tonnes to 180. The app hands you the slider rather than a verdict.*
+*Chapter 7, the one the app was built for. At modelled capacity, the dotted line is the mass reaching orbit under the chosen mission budget and reserves: it barely moves. The falling line is how much of that is cargo. Every published estimate of Starship's empty weight is marked, and they disagree by enough to change the answer from 37 tonnes to 180. The app hands you the slider rather than a verdict.*
 
 ## What you can work out for yourself
 
@@ -48,7 +52,7 @@ No install, no sign-up, no server. The whole thing runs in your browser.
 - **How little of a rocket is cargo.** Under 1 % of what leaves the pad. That is not a design failure, it is what the equation demands.
 - **Where a launch's velocity goes.** Roughly a fifth never becomes speed at all.
 - **What reuse costs.** Super Heavy carries 330 tonnes of propellant to orbit purely so it can come home again.
-- **Whether Starship really carries 100 tonnes.** The rocket equation fixes about 300 t arriving in orbit no matter what. Whether 40 t or 100 t of that is cargo depends on one number SpaceX has not published since 2019. The app hands you that slider rather than the answer.
+- **Whether Starship can carry 100 tonnes.** At capacity, the model puts about 300 t in orbit under its chosen mission budget and recovery reserves. Whether 40 t or 100 t of that is cargo depends on the ship's unpublished dry mass. The app hands you that slider rather than the answer.
 - **How every rocket here compares side by side.** Every vehicle in the library, solved for payload and then flown from the pad, in one filterable table.
 
 Units switch between metric and US customary anywhere, in the app and in generated reports.

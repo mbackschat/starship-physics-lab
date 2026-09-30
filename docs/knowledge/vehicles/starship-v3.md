@@ -17,11 +17,15 @@ sources:
     resource: ../../physics-reference.md
     title: Rocket Physics Reference, sections 3.2 and 5.2
     last_modified: 2026-08-16
+  - id: spacex-f14
+    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    title: SpaceX Flight 14 operator recap
+    last_modified: 2026-09-30
 
 generated: { by: claude-opus-5, at: 2026-08-16T00:00:00Z }
 
 status: stable
-stale_after: 2026-09-30
+stale_after: 2026-10-31
 
 provenance: contested
 feeds:
@@ -69,7 +73,7 @@ The vehicle the whole case study is about. Two stages, both intended to be reusa
 
 The implied payloads come from the model, holding the mission budget fixed at 9,404 m/s. See [physics-reference.md](../../physics-reference.md) correction C15.
 
-**The mass reaching orbit does not move.** Across that entire range it stays between 296 and 298 t, because the rocket equation fixes it. Only the split between ship and cargo is in doubt. That is the single most important thing about this vehicle and the reason the app hands the reader a slider rather than an answer.
+**At modelled capacity, the total changes little.** Across that dry-mass range the solver puts 296–298 t in orbit under its fixed mission budget, propellant loads and recovery reserves. This is a capacity-boundary result, not a measured total or a prediction for every test load. The ship/cargo split changes substantially, which is why the app hands the reader a slider rather than an answer.
 
 ## Recovery
 
@@ -77,14 +81,14 @@ The header tanks hold propellant for the deorbit and landing burns. The library 
 
 ## Flight record
 
-Block 3 has flown twice, both times deliberately short of orbital velocity.
+Block 3's first two flights were deliberately suborbital. Its next flight delivered satellites to orbit.
 
 - **[Flight 12](../flights/flight-12.md)**, 22 May 2026. First Block 3 flight. Booster lost.
 - **[Flight 13](../flights/flight-13.md)**, 24 July 2026. First operational satellite deployment. Booster lost, ship recovered intact.
-- **Flight 14**, not yet flown. First orbital attempt.
+- **[Flight 14](../flights/flight-14.md)**, 28 September 2026. First orbital delivery; both stages splashed down and neither returned for reuse.
 
-Neither flown mission reached orbit, which is why no direct measurement of orbital payload exists yet.
+SpaceX confirms the satellite count, but has not published the total cargo mass or demonstrated maximum payload for the reusable configuration. The modelled dry mass and payload claim therefore remain contested.
 
 ## What would change this page
 
-Flight 14 delivering a payload to a real orbit. That measurement pins the dry mass through the table above, and would collapse most of the range. The prediction is pre-registered in [studies/flight-14-prediction/](../../../studies/flight-14-prediction/finding.md).
+A documented cargo mass beyond a modelled ceiling on a comparable mission would challenge that ceiling. A small test load does not pin dry mass or maximum capacity. Comparison requires the achieved orbit, propellant loads, engine performance and recovery reserves as well as cargo mass. The [August prediction](../../../studies/flight-14-prediction/finding.md) remains frozen; the [postflight comparison](../../../studies/flight-14-comparison/finding.md) explains what can currently be assessed.

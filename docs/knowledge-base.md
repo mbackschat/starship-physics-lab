@@ -136,13 +136,13 @@ This is a contradiction detector specialised to this repository, and it is the r
 
 The knowledge base earns its keep when reality arrives and disagrees with the model.
 
-The model currently predicts a specific figure for what Starship delivers to orbit. Flight 14 will measure it. The sequence is:
+The model predicts capacity under specified assumptions; a flown test load does not automatically measure it. [Flight 14's postflight comparison](../studies/flight-14-comparison/finding.md) records an orbital success with cargo and insertion masses still unknown. The sequence is:
 
 1. **Predict, and commit the prediction, before the flight.** Once telemetry exists it becomes impossible to prove the model was not adjusted to fit. Pre-registration is what keeps "verified independently" defensible.
 2. Capture the sources into `raw/` and compile the flight page.
 3. Record the observation as **one row** in `data/flights.yaml`. If this needs a Python change, the abstraction is wrong and that is the thing to fix.
 4. Run the calibration and golden tests. They either pass or they name the number reality disagrees with.
-5. Record the comparison as a study: predicted, observed, and the gap.
+5. Record the comparison as a study: predicted, observed, and the gap where measured quantities and flight assumptions match. State what remains unscored when they do not.
 
 If the measurement contradicts the case study, that gets said in public. It is a better outcome than being right.
 
