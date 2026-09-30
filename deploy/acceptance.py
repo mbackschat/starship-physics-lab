@@ -633,6 +633,28 @@ def check_mobile_charts(page: Page, base: str, failures: list[str]) -> None:
             page.set_viewport_size(viewport)
 
 
+def check_fleet_units(page: Page, base: str, failures: list[str]) -> None:
+    """Both fleet table layouts must agree with the selected vehicle's mass units."""
+    print("11. fleet overview and details follow the selected units")
+    boot(page, base + lookup_chapter(12).slug)
+    page.get_by_text("US customary (lb, mph, ft)", exact=True).click()
+    page.wait_for_timeout(SETTLE_MS)
+    for expanded in (False, True):
+        if expanded:
+            page.get_by_text("Show every column", exact=True).click()
+            page.wait_for_timeout(SETTLE_MS)
+        overview = page.locator("table").first
+        claimed = page.get_by_test_id("stMetric").filter(
+            has=page.get_by_text("Simulation cargo (claim)", exact=True)
+        ).get_by_test_id("stMetricValue").inner_text()
+        if (
+            "Claimed capacity (lb)" not in overview.locator("thead").inner_text()
+            or claimed.removesuffix(" lb") not in overview.locator("tbody tr").first.inner_text()
+        ):
+            failures.append(f"fleet table (expanded={expanded}) disagrees with its detail units")
+    print("   checked  compact and expanded tables against the selected vehicle")
+
+
 def main() -> int:
     """Run every check against a local build or the deployed site.
 
@@ -670,6 +692,7 @@ def main() -> int:
                 check_launch_examples,
                 check_weighing_split,
                 check_mobile_charts,
+                check_fleet_units,
             ):
                 check(page, base, failures)
                 print()

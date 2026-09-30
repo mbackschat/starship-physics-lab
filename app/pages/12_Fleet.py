@@ -125,7 +125,7 @@ if not shown:
         icon="🔍",
     )
 else:
-    st.markdown(table(shown, columns), unsafe_allow_html=False)
+    st.markdown(table(shown, columns, formatter=formatter), unsafe_allow_html=False)
     st.caption(
         f"{len(shown)} of {len(rows())} vehicles. "
         f"Modelled capacity uses a {formatter.velocity(LEO_MISSION_DELTA_V, digits=0)} "
