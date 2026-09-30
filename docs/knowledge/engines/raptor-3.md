@@ -13,6 +13,22 @@ sources:
     resource: https://www.spacex.com/vehicles/starship/
     title: SpaceX, Raptor specifications, August 2024
     last_modified: 2026-08-16
+  - id: reuters-propulsion
+    resource: ../../../raw/2026-09-30-reuters-starship-propulsion-research-notes.md
+    title: Reuters reliability assessment, read through credited syndication
+    last_modified: 2026-09-30
+  - id: nasa-engine-tests
+    resource: ../../../raw/2026-09-30-nasa-raptor-hls-tests.md
+    title: NASA historical HLS engine tests
+    last_modified: 2026-09-30
+  - id: nasa-architecture
+    resource: ../../../raw/2026-09-30-nasa-artemis-test-architecture.md
+    title: NASA announced Artemis test architecture
+    last_modified: 2026-09-30
+  - id: spacex-propulsion
+    resource: ../../../raw/2026-09-30-spacex-flight-14-propulsion-review.md
+    title: SpaceX Flight 14 propulsion follow-up
+    last_modified: 2026-09-30
 
 generated: { by: claude-opus-5, at: 2026-08-16T00:00:00Z }
 
@@ -58,6 +74,16 @@ Derived from the published Super Heavy Block 3 stack thrust of 80.8 MN across 33
 ## Why specific impulse is in seconds
 
 It is the same number in metric and US customary, which is exactly why engineers quote it that way, and why this project never converts it. See the glossary chapter.
+
+## Flight evidence and lunar-mission relevance
+
+[Flight 12](../flights/flight-12.md) and [Flight 14](../flights/flight-14.md) had ship vacuum-engine losses during ascent; [Flight 13](../flights/flight-13.md) completed its ship ascent on all engines. Ground scrubs, ascent shutdowns and failed relights are different observations. Counting them together would not establish a per-engine failure probability.
+
+The [Reuters assessment](../../../raw/2026-09-30-reuters-starship-propulsion-research-notes.md) leaves isolated hardware failure versus a broader design problem unresolved. Heise draws on that reporting, so the two articles are not independent confirmation. Neither establishes a delay caused by Flight 14.
+
+[NASA's historical tests](../../../raw/2026-09-30-nasa-raptor-hls-tests.md) explain the engineering relevance: HLS uses both Raptor variants, and long coasts require cold-start performance beyond a short orbital demonstration. Those tests predate the current flight configuration. NASA's [revised architecture](../../../raw/2026-09-30-nasa-artemis-test-architecture.md) includes Earth-orbit docking and integrated propulsion tests before the lunar landing.
+
+**Model boundary:** this lab calculates performance under its engine assumptions; it does not simulate fault probabilities, component degradation, or HLS qualification. The reports add reliability evidence, not replacement thrust, specific-impulse or mass inputs.
 
 ## What would change this page
 

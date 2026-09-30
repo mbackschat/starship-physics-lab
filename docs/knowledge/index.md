@@ -21,7 +21,7 @@ A page here is something the project **looked up**. Something it **worked out** 
 
 | Page | What it covers | Feeds |
 |---|---|---|
-| [engines/raptor-3.md](engines/raptor-3.md) | Raptor 3, sea level and vacuum, and the 327 vs 330 s disagreement | `engines.yaml#raptor_3`, `engines.yaml#raptor_3_vacuum` |
+| [engines/raptor-3.md](engines/raptor-3.md) | Raptor performance, Isp disagreement, and the boundary between flight reliability and HLS qualification | `engines.yaml#raptor_3`, `engines.yaml#raptor_3_vacuum` |
 | [engines/merlin-1d.md](engines/merlin-1d.md) | Falcon 9's engine, and why a 16 % efficiency deficit did not decide anything | `engines.yaml#merlin_1d`, `engines.yaml#merlin_1d_vacuum` |
 
 ## Flights
@@ -53,6 +53,7 @@ The physics, in the order it builds. These back the chapters rather than the lib
 Gaps worth filling, in rough order of value to the app:
 
 - **Flight 14's cargo and insertion masses**, plus its actual propellant loads and recovery margins. The [postflight comparison](../../studies/flight-14-comparison/finding.md) identifies why the [pre-registration](../../studies/flight-14-prediction/finding.md) cannot yet be judged against a matched measurement.
+- **Propulsion failure causes and representative reliability evidence.** The [Raptor page](engines/raptor-3.md#flight-evidence-and-lunar-mission-relevance) records observed anomalies and HLS relevance; a common cause, fleet-wide defect and qualification of the current configuration remain unestablished by these sources.
 - **Simulation inputs for Spectrum, Zhuque-3 and Pallas-1.** Their pages record orbital flight evidence; stage mass splits, current propulsion performance and mission frames need sourcing before presets can be calibrated honestly.
 - **The Space Shuttle**, whose boosters burn in parallel like Ariane 64's. It reproduced its published payload to within 6 % while being flown as something it was not, which is why `modelling_limits` exists at all.
 - **New Glenn and Long March 10B**, both discussed in the source article, neither yet given a page.

@@ -24,6 +24,14 @@ sources:
     resource: ../../../raw/2026-09-30-spiegel-starship-falcon9-research-notes.md
     title: SPIEGEL analysis of orbital delivery and Falcon 9 transition
     last_modified: 2026-09-30
+  - id: spacex-propulsion
+    resource: ../../../raw/2026-09-30-spacex-flight-14-propulsion-review.md
+    title: SpaceX phase-specific propulsion follow-up
+    last_modified: 2026-09-30
+  - id: heise-propulsion
+    resource: ../../../raw/2026-09-30-heise-starship-propulsion-research-notes.md
+    title: Heise propulsion report and checked source links
+    last_modified: 2026-09-30
 generated: {by: codex, at: 2026-09-30T00:00:00Z}
 status: stable
 stale_after: 2026-10-31
@@ -55,6 +63,8 @@ Both stages were scheduled to splash down; the earlier tower-catch intention in 
 The recap confirms contact with all deployed satellites through optical links, ground antennas and user terminals. Checkout and orbit raising precede customer operations: deployment and contact do not by themselves establish completed commissioning. The shortened coast also means the original long-duration mission plan was not fully flown.
 
 SpaceX says the booster exhausted its main-tank oxygen during the planned boostback test and deliberately activated flight termination after landing-burn shutdown. Its destruction must not be described as evidence of an unplanned terminal failure. The recap distinguishes engines that shut down during ascent from engines that did not relight; secondary reports' simple failure counts obscure that distinction.
+
+The [propulsion follow-up](../../../raw/2026-09-30-spacex-flight-14-propulsion-review.md) confirms that controllers assessed the sea-level engines as healthy before orbital insertion. The failed ascent engine was a vacuum variant. Successful subsequent burns do not resolve that failure's cause. Heise's lunar-mission discussion adds [reliability context](../engines/raptor-3.md#flight-evidence-and-lunar-mission-relevance), rather than a new measured capacity or a confirmed programme delay.
 
 Golem reports an approximately 262 × 275 km orbit reaching latitudes near 30°; Ars gives about 276 km altitude. Their insertion-burn durations differ slightly. Keep these as approximate reporting rather than exact orbital elements or measured thrust histories. SpaceX's page still lists the original approximate timeline, including the long coast that was curtailed: planned event times are not observed telemetry.
 

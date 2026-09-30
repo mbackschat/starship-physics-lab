@@ -9,6 +9,10 @@ sources:
     resource: ../../../raw/2026-08-16-wikipedia-starship-flight-12.md
     title: Starship flight test 12
     last_modified: 2026-08-16
+  - id: spacex-propulsion
+    resource: ../../../raw/2026-09-30-spacex-flight-12-propulsion-review.md
+    title: SpaceX Flight 12 propulsion and deployment recap
+    last_modified: 2026-09-30
 
 generated: { by: claude-opus-5, at: 2026-08-16T00:00:00Z }
 
@@ -33,6 +37,8 @@ feeds:
 **Booster:** lost. It flipped abnormally fast after stage separation and hit the Gulf of Mexico at 1,450 km/h instead of returning to the launch site.
 
 **Ship:** met its objective and splashed down in the Indian Ocean.
+
+SpaceX's [operator recap](../../../raw/2026-09-30-spacex-flight-12-propulsion-review.md) distinguishes a booster ascent shutdown, incomplete boostback relights, and a ship vacuum-engine loss during ascent. The ship still reached its intended trajectory. Similar symptoms on [Flight 14](flight-14.md) do not establish a shared cause.
 
 The trajectory was suborbital by design, deliberately short of orbital velocity, on a southerly track that would have put any debris over the Caribbean.
 

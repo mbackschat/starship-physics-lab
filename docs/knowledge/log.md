@@ -69,3 +69,7 @@ Added dated reference snapshots in [launch-examples.yaml](../../data/launch-exam
 ## [2026-09-30] correction | Relight inference qualifications
 
 Carried the assumptions already documented in [physics-reference.md](../physics-reference.md) section 3.2 through the [Flight 13 explanation](flights/flight-13.md) and chapter 6. Engine thrust, efficiency and the interpretation of velocity change affect the inferred total before any residual propellant is subtracted. No source was recaptured, no freshness date was extended, and no model input or result changed.
+
+## [2026-09-30] ingest | Propulsion reliability and HLS evidence
+
+Checked the new [Heise propulsion report and its links](../../raw/2026-09-30-heise-starship-propulsion-research-notes.md), followed its Reuters attribution through a credited syndication, and re-read the operator recaps for Flights 12–14. Added phase-specific context to those flight pages and [Raptor 3](engines/raptor-3.md), with NASA sources for historical cold-start testing and the announced Earth-orbit test architecture. The engine counts in Heise agree with the operator; successful later burns do not diagnose the ascent anomaly. Reuters and Heise share reporting rather than independently establish a cause. No confirmed anomaly-induced programme delay or replacement physics input emerged. The older linked report's first-deployment wording requires the orbital qualification. Kept the reliability gap explicit, preserved prior captures and freshness deadlines, and added no schedule tracking.

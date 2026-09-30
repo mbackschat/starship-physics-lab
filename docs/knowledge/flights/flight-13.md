@@ -5,6 +5,14 @@ description: First operational satellite deployment, and the relight used to inf
 tags: [starship, flight-test, block-3, starlink]
 
 sources:
+  - id: spacex-propulsion
+    resource: ../../../raw/2026-09-30-spacex-flight-13-propulsion-review.md
+    title: SpaceX Flight 13 propulsion and deployment recap
+    last_modified: 2026-09-30
+  - id: heise-history
+    resource: ../../../raw/2026-09-30-heise-starship-propulsion-research-notes.md
+    title: Heise propulsion report and historical source links
+    last_modified: 2026-09-30
   - id: wiki-f13
     resource: ../../../raw/2026-08-16-wikipedia-starship-flight-13.md
     title: Starship flight test 13
@@ -44,6 +52,8 @@ The most informative flight so far, for two unrelated reasons.
 **Booster:** lost. Only 10 of its 13 engines relit for the landing burn, and it was destroyed on impact in the Gulf of Mexico.
 
 **Ship:** recovered. It splashed down in the Indian Ocean and stayed intact and operational after tipping over, a first, which let the heat shield and engines be inspected by drone afterwards.
+
+The [operator recap](../../../raw/2026-09-30-spacex-flight-13-propulsion-review.md) confirms a complete ascent burn on all ship engines and a successful in-space relight. The earlier ignition scrub reported by Heise happened before this flight; it is not an ascent failure on the completed mission. The booster's landing relights remained incomplete.
 
 ## Why it matters: inferring mass from the relight
 
