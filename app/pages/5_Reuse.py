@@ -11,6 +11,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -104,7 +105,7 @@ with summary:
 st.divider()
 
 rows = mass_components(scenario)
-st.plotly_chart(
+plot_chart(
     mass_breakdown(
         [row.label for row in rows],
         as_series(rows),

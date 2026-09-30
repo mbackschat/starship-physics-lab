@@ -11,6 +11,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -125,7 +126,7 @@ with chart:
         formatter.mass(as_flown, digits=0),
         delta=f"{as_flown - at_best:,.0f} t",
     )
-    st.plotly_chart(
+    plot_chart(
         staging_sweep(
             curve,
             markers=[

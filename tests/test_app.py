@@ -71,6 +71,17 @@ def test_home_runs():
     assert any("Starship Physics Lab" in block.value for block in app.title)
 
 
+def test_untitled_chart_does_not_render_an_extra_separator():
+    app = AppTest.from_string(
+        "from components.shell import plot_chart\n"
+        "from labbook.charts import mass_breakdown\n"
+        "from labbook.palette import Series\n"
+        "plot_chart(mass_breakdown(['Ship'], {Series.STRUCTURE: [220]}, title=''))\n"
+    ).run()
+    assert not app.exception
+    assert not app.markdown
+
+
 def test_home_qualifies_the_capacity_boundary_for_real_launches():
     app = run(ENTRYPOINT)
     text = " ".join(block.value for block in app.markdown)
@@ -89,14 +100,39 @@ def test_home_uses_completed_launches_without_an_upcoming_flight_watchlist():
 
 def test_completed_launch_selection_keeps_unknown_mass_and_links_to_experiments():
     app = run(APP / "pages" / "13_Completed_launches.py")
-    assert app.metric[0].value == "Unknown"
+    assert not app.metric
+    assert "Cargo mass unpublished" in [item.value for item in app.caption]
     assert "26 operational" in " ".join(item.value for item in app.markdown)
     app.selectbox(key="c13.launch").set_value("spectrum_f2").run()
     assert not app.exception
-    assert app.metric[0].value == "Unknown"
+    assert not app.metric
+    assert "Cargo mass unpublished" in [item.value for item in app.caption]
     text = " ".join(item.value for item in app.markdown)
     assert "all customer payloads" in text
     assert "stage mass" in " ".join(item.value for item in app.info).lower()
+
+
+@pytest.mark.parametrize("key", ["zhuque3_y2", "spectrum_f2"])
+def test_completed_launch_links_restore_the_selected_evidence(key):
+    app = boot(APP / "pages" / "13_Completed_launches.py")
+    app.query_params["launch"] = key
+    app.run()
+    assert not app.exception
+    assert app.selectbox(key="c13.launch").value == key
+    app.selectbox(key="c13.launch").set_value("pallas1_debut").run()
+    assert app.query_params["launch"] == ["pallas1_debut"]
+    app.button(key=RESET_KEY).click().run()
+    assert app.selectbox(key="c13.launch").value == key
+    assert app.query_params["launch"] == [key]
+
+
+def test_unknown_launch_link_falls_back_to_a_real_example():
+    app = boot(APP / "pages" / "13_Completed_launches.py")
+    app.query_params["launch"] = "not-a-launch"
+    app.run()
+    assert not app.exception
+    assert app.selectbox(key="c13.launch").value == "starship_f14"
+    assert app.query_params["launch"] == ["starship_f14"]
 
 
 def test_weighing_residuals_move_dry_mass_without_changing_total():

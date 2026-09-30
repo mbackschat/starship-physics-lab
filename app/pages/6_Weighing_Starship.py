@@ -12,6 +12,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -164,7 +165,7 @@ else:
         ),
         formatter,
     )
-    st.plotly_chart(
+    plot_chart(
         mass_breakdown(
             ["After the relight"],
             {Series.STRUCTURE: [dry], Series.RECOVERY: [residual]},
@@ -192,7 +193,7 @@ with reset_slot:
     reset_button("c6.seconds", "c6.thrust", "c6.slowdown", "c6.residual")
 
 st.divider()
-st.subheader("Three ways of measuring, and where they land")
+st.subheader("Three mass estimates, with different assumptions")
 
 rows = [
     {
@@ -221,7 +222,7 @@ st.markdown(
             Col("method", "How"),
             Col("low", "Lowest", Quantity.MASS, digits=0),
             Col("high", "Highest", Quantity.MASS, digits=0),
-            Col("measures", "What it actually measures"),
+            Col("measures", "Which mass it describes"),
         ],
         formatter=formatter,
     )

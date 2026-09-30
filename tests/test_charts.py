@@ -12,6 +12,7 @@ import pytest
 from labbook.breakdown import as_series, mass_components
 from labbook.charts import (
     LEGEND_HINT,
+    for_page,
     loss_waterfall,
     mass_breakdown,
     payload_against_dry_mass,
@@ -25,6 +26,34 @@ from rocketry.library import load
 from rocketry.staging import StagingModel
 from rocketry.staging import staging_sweep as sweep_model
 from rocketry.vehicle import analyse
+
+
+def test_page_heading_can_wrap_without_removing_it_from_exports():
+    original = mass_breakdown(
+        ["Ship"], {Series.STRUCTURE: [220.0]},
+        title="A long heading", subtitle="A qualification the reader needs",
+    )
+    title, subtitle, drawn = for_page(original)
+    assert (title, subtitle) == ("A long heading", "A qualification the reader needs")
+    assert not drawn.layout.title.text
+    assert original.layout.title.text == f"{title}<br><sub>{subtitle}</sub>"
+    assert drawn.data[0].x == original.data[0].x
+    assert drawn.layout.xaxis == original.layout.xaxis
+
+
+def test_numbered_estimates_keep_full_names_and_units_in_the_tooltip():
+    markers = [("A long published estimate", 100.0, 180.0), ("Another estimate", 220.0, 38.0)]
+    compact = payload_against_dry_mass(
+        [(80.0, 220.0), (260.0, 0.0)], markers=markers, numbered_markers=True,
+    )
+    for index, (trace, (name, _, _)) in enumerate(
+        zip(compact.data[1:], markers, strict=True), start=1
+    ):
+        assert trace.text == (str(index),)
+        assert name in trace.hovertemplate
+        assert " t" in trace.hovertemplate
+    exported = payload_against_dry_mass([(80.0, 220.0)], markers=markers)
+    assert markers[0][0] in exported.data[1].text[0]
 
 
 @pytest.fixture(scope="module")

@@ -94,14 +94,14 @@ CORE_COLUMNS: tuple[Col, ...] = (
     Col("name", "Vehicle"),
     Col("payload_claimed_t", "Claimed capacity", Quantity.MASS, digits=1),
     Col("payload_solved_t", "Modelled capacity", Quantity.MASS, digits=1),
+)
+"""The capacity comparison; mission frames accompany the selected vehicle."""
+
+EXTRA_COLUMNS: tuple[Col, ...] = (
     Col("claim_reference_orbit", "Claim reference orbit"),
     Col("model_recovery", "Model recovery"),
     Col("cutoff_speed_ms", "Speed at cutoff", Quantity.VELOCITY, digits=0),
     Col("loss_fraction", "Lost to losses", Quantity.PERCENT),
-)
-"""The seven a reader can hold in their head at once."""
-
-EXTRA_COLUMNS: tuple[Col, ...] = (
     Col("liftoff_t", "Simulation liftoff", Quantity.MASS, digits=0),
     Col("staging_speed_ms", "Stages at", Quantity.VELOCITY, digits=0),
     Col("operator", "Operator"),

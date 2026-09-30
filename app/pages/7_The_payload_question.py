@@ -11,6 +11,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -126,7 +127,7 @@ else:
         icon="ℹ️",
     )
 
-st.plotly_chart(
+plot_chart(
     payload_against_dry_mass(
         [(point.dry_mass_t, point.payload_t) for point in points],
         arriving=[(point.dry_mass_t, point.mass_in_orbit_t) for point in points],
@@ -139,6 +140,7 @@ st.plotly_chart(
             for estimate in ESTIMATES
         ],
         at_t=float(chosen),
+        numbered_markers=True,
         formatter=formatter,
         mode=chart_mode,
         title="The same rocket, under every published belief about its weight",
@@ -157,6 +159,7 @@ st.markdown(
     table(
         [
             {
+                "number": index,
                 "label": estimate.label,
                 "dry": estimate.dry_mass_t,
                 "payload": min(
@@ -164,9 +167,10 @@ st.markdown(
                 ).payload_t,
                 "source": estimate.source,
             }
-            for estimate in ESTIMATES
+            for index, estimate in enumerate(ESTIMATES, start=1)
         ],
         [
+            Col("number", "Marker", digits=0),
             Col("label", "Whose figure"),
             Col("dry", "Empty weight", Quantity.MASS, digits=0),
             Col("payload", "Payload it implies", Quantity.MASS, digits=1),

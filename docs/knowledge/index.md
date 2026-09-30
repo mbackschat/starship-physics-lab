@@ -29,7 +29,7 @@ A page here is something the project **looked up**. Something it **worked out** 
 | Page | What it covers | Feeds |
 |---|---|---|
 | [flights/flight-12.md](flights/flight-12.md) | First Block 3 flight. First working satellites, and a source conflict about them | `flights.yaml#12` |
-| [flights/flight-13.md](flights/flight-13.md) | First operational deployment. The relight that weighs the ship | `flights.yaml#13` |
+| [flights/flight-13.md](flights/flight-13.md) | First operational deployment. The relight used to infer total mass | `flights.yaml#13` |
 | [flights/flight-14.md](flights/flight-14.md) | First orbital delivery; cargo mass and maximum capacity remain unknown | `flights.yaml#14`, `launch-examples.yaml#starship_f14` |
 
 ## Concepts

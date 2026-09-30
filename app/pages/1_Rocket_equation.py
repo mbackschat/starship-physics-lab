@@ -13,6 +13,7 @@ from components.shell import (
     formula_block,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -160,7 +161,7 @@ them deliberately. **Press play on the left.**
 during, before = st.columns(2, gap="large")
 
 with during:
-    st.plotly_chart(
+    plot_chart(
         burn_animation(
             burn_trace(dry_t=dry, propellant_t=propellant, isp_s=isp),
             formatter=formatter,
@@ -178,7 +179,7 @@ with during:
     )
 
 with before:
-    st.plotly_chart(
+    plot_chart(
         loading_curve(
             loading_sweep(dry_t=dry, isp_s=isp, up_to_t=900.0),
             formatter=formatter,
@@ -259,7 +260,7 @@ with ladder_left:
         mode=chart_mode,
         show_legend=False,
     )
-    st.plotly_chart(figure, width="stretch")
+    plot_chart(figure, width="stretch")
 
 with ladder_right:
     st.markdown(

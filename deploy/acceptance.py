@@ -64,6 +64,7 @@ SHARED_LINK = "The_payload_question?dry=165"
 HOSTILE = (
     "The_payload_question?dry=banana",
     "The_payload_question?dry=1e999",
+    "Completed_launches?launch=not-a-launch",
     "Nonsense_chapter",
 )
 """URLs a reader can produce by hand. None may break the page."""
@@ -542,10 +543,31 @@ def check_launch_examples(page: Page, base: str, failures: list[str]) -> None:
     page.get_by_test_id("stSelectbox").get_by_role("combobox").click()
     page.get_by_role("option", name="Zhuque-3 Y2", exact=True).click()
     page.wait_for_timeout(SETTLE_MS)
-    cargo = page.get_by_test_id("stMetricValue").first.inner_text().strip()
-    if "Honghu-03" not in page.locator("body").inner_text() or cargo != "Unknown":
+    if (
+        "Honghu-03" not in page.locator("body").inner_text()
+        or not page.get_by_text("Cargo mass unpublished", exact=True).count()
+    ):
         failures.append("launch selection failed to show Zhuque-3 with unknown delivered cargo")
         return
+    outcome = page.get_by_text("Observed outcome", exact=True).bounding_box()
+    cargo = page.get_by_text("Cargo mass unpublished", exact=True).bounding_box()
+    if not outcome or not cargo or outcome["y"] >= cargo["y"]:
+        failures.append("the launch outcome must precede the missing cargo mass")
+    shared = page.url
+    if "launch=zhuque3_y2" not in shared:
+        failures.append("the launch selection is missing from its shareable URL")
+    page.reload(wait_until="domcontentloaded")
+    settle(page, "the shared launch never came back after reload")
+    if not page.get_by_role("heading", name="Zhuque-3 Y2", exact=True).count():
+        failures.append("reloading a shared launch lost the selected evidence")
+        return
+    recipient = page.context.new_page()
+    try:
+        boot(recipient, shared)
+        if not recipient.get_by_role("heading", name="Zhuque-3 Y2", exact=True).count():
+            failures.append("a fresh reader did not receive the shared launch")
+    finally:
+        recipient.close()
     page.get_by_text("Advertised capacities and their reference frames", exact=True).click()
     table = page.locator("table").first.inner_text()
     if not all(value in table for value in ("21.3 t", "18.3 t", "12.5 t", "450 km", "B-engine")):
@@ -577,6 +599,40 @@ def check_weighing_split(page: Page, base: str, failures: list[str]) -> None:
     print("   ok       chart and metric preserve total mass while the split changes")
 
 
+def check_mobile_charts(page: Page, base: str, failures: list[str]) -> None:
+    """Chart explanations and estimate labels must fit a narrow viewport."""
+    print("10. chart explanations and markers remain readable on mobile")
+    viewport = page.viewport_size
+    page.set_viewport_size({"width": 390, "height": 844})
+    try:
+        for number in (6, 7):
+            boot(page, base + lookup_chapter(number).slug)
+            plot = page.locator(".js-plotly-plot").first
+            clipped = plot.evaluate("""plot => {
+                const box = plot.getBoundingClientRect();
+                return [...plot.querySelectorAll('.gtitle, .textpoint text')]
+                    .filter(el => {
+                        const r = el.getBoundingClientRect();
+                        return r.width && (r.left < box.left - 1 || r.right > box.right + 1);
+                    }).map(el => el.textContent);
+            }""")
+            if clipped:
+                failures.append(f"chapter {number}: mobile chart clips {clipped}")
+            else:
+                print(f"   ok       chapter {number}: labels fit the chart")
+            prose = plot.evaluate("plot => plot.layout.meta")
+            for text in (prose["heading"], prose["explanation"]):
+                if not text:
+                    continue
+                words = page.get_by_text(text, exact=True)
+                box = words.bounding_box()
+                if not box or box["x"] < 0 or box["x"] + box["width"] > 391:
+                    failures.append(f"chapter {number}: explanatory prose does not fit")
+    finally:
+        if viewport:
+            page.set_viewport_size(viewport)
+
+
 def main() -> int:
     """Run every check against a local build or the deployed site.
 
@@ -601,7 +657,8 @@ def main() -> int:
     try:
         with sync_playwright() as play:
             browser = play.chromium.launch()
-            page = browser.new_page(viewport={"width": 1600, "height": 1100})
+            context = browser.new_context(viewport={"width": 1600, "height": 1100})
+            page = context.new_page()
             for check in (
                 check_chapters,
                 check_shared_link,
@@ -612,9 +669,11 @@ def main() -> int:
                 check_dark_mode,
                 check_launch_examples,
                 check_weighing_split,
+                check_mobile_charts,
             ):
                 check(page, base, failures)
                 print()
+            context.close()
             browser.close()
     finally:
         if server is not None:

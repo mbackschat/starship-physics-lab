@@ -6,9 +6,11 @@ can be tested without a browser.
 
 from collections.abc import Sequence
 
+import plotly.graph_objects as go
 import streamlit as st
 
 from labbook.catalog import Group, browse, describe_provenance
+from labbook.charts import for_page
 from labbook.formula import Formula
 from labbook.logo import mark
 from labbook.navigation import (
@@ -344,6 +346,17 @@ def formula_block(formula: Formula, formatter: Formatter) -> None:
     st.code(formula.substituted(formatter), language=None)
     if formula.note:
         st.caption(formula.note)
+
+
+def plot_chart(figure: go.Figure, *, width: str = "stretch") -> None:
+    """Keep chart explanations readable as the page narrows."""
+    title, explanation, drawing = for_page(figure)
+    with st.container():
+        if title:
+            st.markdown(f"**{title}**")
+        if explanation:
+            st.caption(explanation)
+        st.plotly_chart(drawing, width=width)
 
 
 def why(question: str, answer: str) -> None:

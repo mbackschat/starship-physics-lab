@@ -102,7 +102,12 @@ class TestFiltering:
 
 class TestTheColumns:
     def test_the_core_set_is_short_enough_to_read(self):
-        assert len(CORE_COLUMNS) <= 8
+        assert [col.key for col in CORE_COLUMNS] == [
+            "name", "payload_claimed_t", "payload_solved_t",
+        ]
+        assert {"claim_reference_orbit", "model_recovery"} <= {
+            col.key for col in EXTRA_COLUMNS
+        }
 
     def test_the_two_sets_do_not_overlap(self):
         assert {col.key for col in CORE_COLUMNS} & {col.key for col in EXTRA_COLUMNS} == set()

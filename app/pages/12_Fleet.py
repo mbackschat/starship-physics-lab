@@ -13,6 +13,7 @@ from components.shell import (
     mode,
     modelling_note,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -46,11 +47,8 @@ st.markdown(
 **Modelled capacity** is the solver's largest cargo for its mission budget.
 Neither column is a particular flight's **delivered cargo**.
 
-Each row identifies the vehicle variant, the claim's reference orbit and every
-stage's modelled recovery mode. Unspecified orbit details remain unspecified.
-The ascent simulation carries the claimed load; its path and cutoff speed are
-separate from the solved capacity. All inputs come from
-[`data/`](https://github.com/mbackschat/starship-physics-lab/tree/main/data).
+Select a vehicle below for its reference orbit, recovery assumptions and flight
+simulation. Compare those conditions before comparing capacities.
 """
 )
 
@@ -97,7 +95,8 @@ with by_text:
         "Show every column",
         key="c12.columns",
         help=(
-            "The full ascent breakdown: where the velocity went, how high it "
+            "Include each claim's orbit, model recovery and the full ascent breakdown: "
+            "where the velocity went, how high it "
             "staged, what the air did to it, and what the model cannot "
             "represent about it."
         ),
@@ -130,9 +129,8 @@ else:
     st.caption(
         f"{len(shown)} of {len(rows())} vehicles. "
         f"Modelled capacity uses a {formatter.velocity(LEO_MISSION_DELTA_V, digits=0)} "
-        "reference LEO mission budget, not the individual flight's measured orbit. "
-        "Speed at cutoff comes from the flown simulation, so it is what is left "
-        "after gravity, air and steering have taken their cut."
+        "reference LEO mission budget. Each claim may describe different conditions; "
+        "check the selected vehicle's mission frame below or show every column."
     )
 
 def naming(rows: list[FleetRow], singular: str, plural: str) -> str:
@@ -196,6 +194,16 @@ if shown:
     analysis = analyse(lib, picked)
 
     modelling_note(lib.vehicle(picked))
+    st.markdown(
+        f"**Claim reference orbit:** {row.claim_reference_orbit}\n\n"
+        f"**Model recovery:** {row.model_recovery}"
+    )
+    st.caption(
+        "The ascent simulation carries the claimed load, separately from the capacity solve. "
+        "Cutoff speed is what remains after gravity, air and steering losses. "
+        "Inputs and provenance: [vehicle library]"
+        "(https://github.com/mbackschat/starship-physics-lab/tree/main/data)."
+    )
 
     figures, drawing = st.columns([3, 1], gap="large")
 
@@ -205,12 +213,8 @@ if shown:
         two.metric("Modelled cargo capacity", formatter.mass(row.payload_solved_t, digits=1))
         three.metric("Speed at cutoff", formatter.velocity(row.cutoff_speed_ms, digits=0))
         four.metric("Lost to losses", formatter.percent(row.loss_fraction))
-        st.caption(
-            f"Variant: {row.name}. Claim orbit: {row.claim_reference_orbit}. "
-            f"Model recovery: {row.model_recovery}."
-        )
 
-        st.plotly_chart(
+        plot_chart(
             trajectory(
                 result.samples,
                 events=[
@@ -229,7 +233,7 @@ if shown:
         )
 
         parts = mass_components(analysis)
-        st.plotly_chart(
+        plot_chart(
             mass_breakdown(
                 [part.label for part in parts],
                 as_series(parts),

@@ -12,6 +12,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     provenance_badge,
     sidebar,
     try_this,
@@ -74,7 +75,7 @@ figure = mass_breakdown(
     title=f"{vehicle.name}: every tonne accounted for",
     subtitle="Payload is the blue sliver. Everything else exists to move it.",
 )
-st.plotly_chart(figure, width="stretch")
+plot_chart(figure, width="stretch")
 
 if any(analysis.recovery_reserve_t > 0 for analysis in stages):
     reserved = sum(analysis.recovery_reserve_t for analysis in stages)

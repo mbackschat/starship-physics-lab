@@ -104,6 +104,7 @@ def base_layout(
     """
     heading = title if not subtitle else f"{title}<br><sub>{subtitle}</sub>"
     figure.update_layout(
+        meta={"heading": title, "explanation": subtitle},
         title={"text": heading, "font": {"size": 18, "color": INK_PRIMARY[mode]}, "x": 0.01},
         paper_bgcolor=SURFACE[mode],
         plot_bgcolor=SURFACE[mode],
@@ -661,6 +662,18 @@ def loss_waterfall(
     )
 
 
+def for_page(figure: go.Figure) -> tuple[str, str, go.Figure]:
+    """Separate wrapping page prose from a copy of a standalone chart.
+
+    Plotly SVG titles do not wrap to the viewport (reproduced at 390 px in
+    deploy/acceptance.py). Exports retain their embedded headings; browser
+    consumers render the same prose above the drawing.
+    """
+    drawn = go.Figure(figure)
+    drawn.update_layout(title_text="", margin_t=50 if figure.layout.updatemenus else 20)
+    return figure.layout.meta["heading"], figure.layout.meta["explanation"], drawn
+
+
 def payload_against_dry_mass(
     points: Sequence[tuple[float, float]],
     *,
@@ -671,6 +684,7 @@ def payload_against_dry_mass(
     title: str = "Payload against how heavy the ship is",
     subtitle: str = "",
     at_t: float | None = None,
+    numbered_markers: bool = False,
 ) -> go.Figure:
     """Payload as a function of an assumed dry mass, with the total that arrives.
 
@@ -690,6 +704,7 @@ def payload_against_dry_mass(
             page that sweeps a value one of its own controls sets passes this;
             a script sweeping the same range for a report has no reader and
             leaves it out.
+        numbered_markers: Use compact numbers matching the accompanying estimate table.
 
     Returns:
         The figure.
@@ -716,7 +731,7 @@ def payload_against_dry_mass(
             hovertemplate="%{y:,.0f} of cargo<extra></extra>",
         )
     )
-    for label, dry_mass, payload in markers:
+    for index, (label, dry_mass, payload) in enumerate(markers, start=1):
         figure.add_trace(
             go.Scatter(
                 x=[formatter.value(dry_mass, Quantity.MASS)],
@@ -728,11 +743,14 @@ def payload_against_dry_mass(
                     "symbol": "diamond",
                     "line": {"color": SURFACE[mode], "width": 2},
                 },
-                text=[f"  {label}"],
-                textposition="middle right",
+                text=[str(index) if numbered_markers else f"  {label}"],
+                textposition="top center" if numbered_markers else "middle right",
                 textfont={"color": INK_SECONDARY[mode], "size": 11},
                 showlegend=False,
-                hoverinfo="skip",
+                hovertemplate=(
+                    f"{label}<br>Dry mass: %{{x:,.0f}} {formatter.unit(Quantity.MASS)}"
+                    f"<br>Cargo: %{{y:,.1f}} {formatter.unit(Quantity.MASS)}<extra></extra>"
+                ),
             )
         )
     if at_t is not None and points:

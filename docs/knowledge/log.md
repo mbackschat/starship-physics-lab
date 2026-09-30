@@ -65,3 +65,7 @@ Removed the watchlist and upcoming-flight framing from the guide and homepage, f
 ## [2026-09-30] compile | Completed-launch reference in the app
 
 Added dated reference snapshots in [launch-examples.yaml](../../data/launch-examples.yaml) and connected them to the existing experiments. Referenced Starship flights resolve date, manifest, trajectory and stage outcomes from the existing flight row. Other completed vehicles remain reference examples without invented simulator presets. Sourced capability claims retain orbit, recovery mode and variant, including the unresolved frame behind Pallas-1's market range and the distinction between Zhuque-3 Y2 and current B-engine specifications. Updated page feeds to guard these snapshots. This is completed evidence, not a schedule.
+
+## [2026-09-30] correction | Relight inference qualifications
+
+Carried the assumptions already documented in [physics-reference.md](../physics-reference.md) section 3.2 through the [Flight 13 explanation](flights/flight-13.md) and chapter 6. Engine thrust, efficiency and the interpretation of velocity change affect the inferred total before any residual propellant is subtracted. No source was recaptured, no freshness date was extended, and no model input or result changed.

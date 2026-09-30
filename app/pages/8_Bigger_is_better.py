@@ -12,6 +12,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -104,7 +105,7 @@ arriving = [
     for point, value in zip(curve, span, strict=True)
 ]
 
-st.plotly_chart(
+plot_chart(
     payload_against_dry_mass(
         sorted(curve),
         arriving=sorted(arriving),

@@ -10,37 +10,52 @@ from components.shell import chapter_footer, chapter_link, library, page, reset_
 
 from labbook.launches import load_examples
 from labbook.navigation import REPOSITORY_URL
+from labbook.sharing import collect, read_choice
 from labbook.tables import Col, table
 
 page("13 · Completed launches", "A completed launch answers some questions and leaves others open.")
 formatter = sidebar()
 lib = library()
 examples = load_examples(lib)
+by_key = {example.key: example for example in examples}
+
+if "c13.launch" not in st.session_state:
+    st.session_state["c13.launch"] = read_choice(
+        collect(st.session_state, st.query_params),
+        "launch",
+        default=examples[0].key,
+        allowed=by_key,
+    )
 
 picked = st.selectbox(
     "Completed launch",
-    options=[example.key for example in examples],
-    format_func=lambda key: next(example.name for example in examples if example.key == key),
+    options=list(by_key),
+    format_func=lambda key: by_key[key].name,
     key="c13.launch",
     help="Separate a completed flight's outcome from capability claims and missing data.",
 )
 reset_button("c13.launch")
-example = next(item for item in examples if item.key == picked)
+if st.query_params.get("launch") != picked:
+    st.query_params["launch"] = picked
+example = by_key[picked]
 
 st.subheader(example.name)
 st.caption(
     f"Source-local launch date: {example.launch_date(lib)} · Evidence checked {example.reviewed}"
 )
 cargo = example.delivered_cargo(lib)
-st.metric("Documented delivered cargo", "Unknown" if cargo is None else formatter.mass(cargo))
+st.markdown(f"**Observed outcome**\n\n{example.observed}")
 st.markdown(example.cargo_description(lib))
+if cargo is None:
+    st.caption("Cargo mass unpublished")
+else:
+    st.metric("Documented delivered cargo mass", formatter.mass(cargo))
 st.markdown(
     f"**Vehicle variant:** {example.variant}\n\n"
     f"**Destination:** {example.destination_frame(lib)}\n\n"
     f"**Recovery outcome:** {example.recovery_outcome(lib)}"
 )
 
-st.markdown(f"**Observed outcome**\n\n{example.observed}")
 why("Operator capability claims", example.claimed)
 if example.capacity_claims:
     with st.expander("Advertised capacities and their reference frames"):

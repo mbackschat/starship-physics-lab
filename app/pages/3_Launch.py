@@ -13,6 +13,7 @@ from components.shell import (
     mode,
     modelling_note,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -124,7 +125,7 @@ with readout:
     three.metric("Max q", f"{result.max_dynamic_pressure_pa / 1000:,.0f} kPa")
     four.metric("Lost to losses", formatter.percent(result.loss_fraction))
 
-    st.plotly_chart(
+    plot_chart(
         trajectory(
             result.samples,
             events=[
@@ -145,7 +146,7 @@ st.divider()
 
 st.subheader("Where the engines' work went")
 
-st.plotly_chart(
+plot_chart(
     loss_waterfall(
         result.breakdown,
         formatter=formatter,

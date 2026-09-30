@@ -12,6 +12,7 @@ from components.shell import (
     library,
     mode,
     page,
+    plot_chart,
     reset_button,
     sidebar,
     try_this,
@@ -236,7 +237,7 @@ else:
 
 if payload > 0:
     rows = mass_components(result)
-    st.plotly_chart(
+    plot_chart(
         mass_breakdown(
             [row.label for row in rows],
             as_series(rows),

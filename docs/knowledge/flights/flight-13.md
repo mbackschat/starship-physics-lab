@@ -1,7 +1,7 @@
 ---
 type: Flight
 title: Starship Flight 13
-description: First operational satellite deployment, and the relight that weighs the ship.
+description: First operational satellite deployment, and the relight used to infer total mass.
 tags: [starship, flight-test, block-3, starlink]
 
 sources:
@@ -45,13 +45,13 @@ The most informative flight so far, for two unrelated reasons.
 
 **Ship:** recovered. It splashed down in the Indian Ocean and stayed intact and operational after tipping over, a first, which let the heat shield and engines be inspected by drone afterwards.
 
-## Why it matters: the relight weighs the ship
+## Why it matters: inferring mass from the relight
 
-The in-space relight at T+38:58 lasted about 14 seconds. That is enough to weigh a vehicle nobody outside SpaceX has access to.
+The in-space relight at T+38:58 lasted about 14 seconds. Its duration and reported speed change support a mass inference under assumptions about engine performance and the velocity frame.
 
-A burn of known duration, from an engine of known thrust and specific impulse, consumes a calculable mass of propellant and produces an observable change in velocity. The rocket equation then gives the vehicle's mass. No access required, which is what makes the method interesting.
+A burn of known duration consumes a calculable mass of propellant if its thrust and specific impulse are known. The rocket equation can then infer total mass if the velocity change is the engine-produced change in a consistent frame. Here, thrust and efficiency are assumed; an observed scalar speed change cannot independently establish the engine's contribution.
 
-It gives a total of **242 to 259 t** for the ship at that moment. Turning that into a dry mass needs one further assumption, how much propellant remained aboard, and that is precisely where measurement stops and argument begins. See [physics-reference.md](../../physics-reference.md) section 3.2 and the [Starship V3 page](../vehicles/starship-v3.md).
+The article's inputs imply a post-burn total of **242 to 259 t**. This is a conditional inference, not an independent measurement. Inferring dry mass additionally requires a residual-propellant assumption and assumes no cargo remains aboard. The thrust/flow basis and inference limits are recorded in [physics-reference.md](../../physics-reference.md) section 3.2 and the [Starship V3 page](../vehicles/starship-v3.md).
 
 ## Why it matters: the satellite unit mass
 

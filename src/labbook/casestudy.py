@@ -43,9 +43,10 @@ class Weighing:
     def dry_mass_t(self, residual_t: float) -> float:
         """Dry mass implied by assuming how much propellant was still aboard.
 
-        This is the step where measurement stops and assumption begins, and it
-        is the reason two people can watch the same burn and disagree by 100
-        tonnes.
+        The total already depends on engine-performance and velocity-frame
+        assumptions. Subtracting residual propellant adds an assumption about
+        the tanks and requires that no cargo remains aboard; see
+        docs/physics-reference.md section 3.2.
 
         Args:
             residual_t: Propellant still in the tanks after the burn, tonnes.
@@ -75,15 +76,15 @@ class Weighing:
 
 
 def weigh_from_burn(*, propellant_t: float, delta_v: float, isp: float) -> Weighing:
-    """Weigh a vehicle from a burn you watched from the ground.
+    """Infer total vehicle mass from propellant consumption and engine-produced delta-v.
 
-    Given how much propellant a burn used and how much it changed the vehicle's
-    speed, the rocket equation gives its mass. No access to the vehicle
-    required, which is what makes the method interesting.
+    The result is conditional on the supplied burn inputs. An observed scalar
+    speed change is not automatically engine-produced delta-v; the velocity
+    frame and other forces must be accounted for before using it here.
 
     Args:
         propellant_t: Propellant consumed, tonnes.
-        delta_v: Observed velocity change, m/s.
+        delta_v: Engine-produced velocity change, m/s.
         isp: Specific impulse of the engine used, seconds.
 
     Returns:
