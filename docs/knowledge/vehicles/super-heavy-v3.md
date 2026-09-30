@@ -5,6 +5,10 @@ description: Starship's first stage, and the reason the staging split is where i
 tags: [super-heavy, spacex, block-3, booster]
 
 sources:
+  - id: spacex-f14
+    resource: ../../../raw/2026-09-30-spacex-flight-14-propulsion-review.md
+    title: SpaceX Flight 14 phase-specific propulsion recap
+    last_modified: 2026-09-30
   - id: physics-ref
     resource: ../../physics-reference.md
     title: Rocket Physics Reference, section 5.2
@@ -36,7 +40,7 @@ feeds:
 
 # Super Heavy V3
 
-The first stage. 33 Raptor 3 engines, 3,650 t of propellant, 9 m across, and it returns to the launch site to be caught by the tower.
+The first stage. 33 Raptor 3 engines, 3,650 t of propellant and 9 m across. The library models return to the launch site for a tower catch; the completed Block 3 flights below did not demonstrate that recovery profile.
 
 ## What the library holds
 
@@ -75,12 +79,13 @@ V4 makes it worse rather than better, moving the ratio to 1.76 : 1. See [studies
 
 ## Flight record
 
-Block 3 boosters have flown twice and been lost both times, in both cases during the landing burn rather than during ascent.
+The recorded Block 3 flights all completed booster ascent; none returned a booster for reuse. Completing ascent does not mean every engine operated as intended.
 
 - **[Flight 12](../flights/flight-12.md)**, B19. Flipped abnormally fast after separation, hit the Gulf at 1,450 km/h.
 - **[Flight 13](../flights/flight-13.md)**, B20. Only 10 of 13 engines relit for the landing burn; destroyed on impact.
+- **[Flight 14](../flights/flight-14.md)**, B21. An ascent engine shut down and some planned recovery relights did not occur. The boostback test deliberately exhausted main-tank oxygen, and flight termination was deliberately triggered after landing-burn shutdown.
 
-Ascent has not been the problem. Recovery has.
+Ascent shutdowns, incomplete relights and intentional destruction during a test are distinct events. They do not by themselves establish a common failure cause or validate the modelled return reserve.
 
 ## What would change this page
 

@@ -54,6 +54,8 @@ Creating, regenerating, refining or converting an infographic requires the share
 
 [The infographic generation record](docs/INFOGRAPHICS.md) owns this project's stable communication design, current verified physics input and compiled regeneration prompt. Read it before invoking the shared skill, and run `review-physics` before changing any factual value or provenance label. Do not add another project-local infographic skill; reusable workflow belongs in `coding-setup`, while Starship-specific facts belong in the generation record.
 
+A dated content review follows the claims changed in that window through their reader-facing consumers: app text, README, knowledge summaries, study indexes and exports, screenshots, and infographic copy and rasters. A consumer can need correction even when its own file was not edited during the window. Keep the review tied to those changed claims, preserve immutable captures and pre-registrations, and distinguish revised text from artwork that has actually been regenerated.
+
 ## Committing
 
 **Commit as soon as a piece of work lands. Do not ask first, and do not leave finished work sitting in the working tree.** This overrides the general "only commit when asked" default; in this repository it is standing permission.

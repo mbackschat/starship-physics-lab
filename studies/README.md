@@ -18,7 +18,7 @@ If a finding cannot be reproduced by running one command, it is not a finding ye
 | [staging-split](staging-split/finding.md) | Where should a two-stage rocket separate, and what does getting it wrong cost? | A factor of 2.2 in payload |
 | [article-verification](article-verification/finding.md) | Do the source article's numbers hold up? | 61 of 64 reproduce; 3 errors found |
 | [v4-scaling](v4-scaling/finding.md) | Does making Starship's ship bigger in V4 help? | No, and the size of the harm turns on one assumption |
-| [flight-14-prediction](flight-14-prediction/finding.md) | What will Flight 14 deliver to orbit? | 296 to 298 t total, whatever the ship weighs. **Pre-registered before the flight.** |
+| [flight-14-prediction](flight-14-prediction/finding.md) | What did the model predict before Flight 14? | Preserved August prediction. The [postflight assessment](flight-14-comparison/finding.md) qualifies its 296–298 t total as a modelled capacity boundary; numerical validation remains open. |
 | [flight-14-comparison](flight-14-comparison/finding.md) | Does the first orbital delivery settle the payload question? | Orbital delivery established; maximum reusable payload and insertion mass remain unmeasured. The pre-registration's total is a capacity boundary. |
 | [fleet-comparison](fleet-comparison/finding.md) | How does every rocket in the library compare, once flown? | 5 of 13 are modelled as they fly, and those land within 12 % |
 

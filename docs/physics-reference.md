@@ -21,7 +21,7 @@ This is not a translation. It is a rewrite in my own words, with every number re
 | [6. Models to implement](#6-models-the-app-must-implement) | Precise algorithm specs |
 | [7. Golden numbers](#7-golden-numbers-test-fixtures) | Ready-made pytest fixtures for red/green TDD |
 | [8. Teaching insights](#8-teaching-insights-worth-building-an-interaction-around) | The handful of ideas the whole app exists to convey |
-| [9. Live context](#9-live-context-as-of-16-august-2026) | What is about to change, and what the app must be built to absorb |
+| [9. Live context](#9-live-context-as-of-30-september-2026) | Completed-launch evidence and the limits of comparing it with the model |
 
 Units throughout: mass in tonnes (t), velocity in m/s, thrust in tonnes-force (tf) or kN, specific impulse in seconds. Standard gravity `g0 = 9.80665 m/s²`. The article uses `9.81`; the difference is 0.03 % and irrelevant, but the app should use one constant consistently and state which.
 

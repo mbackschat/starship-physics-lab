@@ -12,7 +12,7 @@
 
 The model is also well calibrated, which matters more than any single number: its Starship stack totals 9404 m/s and its Falcon 9 cross-check 9258 m/s, both squarely inside the normal 9300 to 9600 m/s band for low Earth orbit.
 
-**What does not hold up is an input, not the maths.** Starship's dry mass has been unpublished since 2019 and it decides everything. The rocket equation fixes 300 t arriving in orbit regardless of what that mass consists of; whether 40 t or 100 t of it is cargo depends only on how heavy the ship itself is.
+**The payload result depends on an uncertain input: ship dry mass.** At modelled capacity, the chosen mission budget and recovery reserves put approximately 300 t in orbit. The split between vehicle, cargo and return propellant depends on the dry-mass assumption. This is not a guaranteed insertion mass for an arbitrary test load. The [September 30 postflight comparison](../flight-14-comparison/finding.md) corrects the earlier unqualified reading; the original pre-registration remains preserved.
 
 **Reproduce.** `uv run python studies/article-verification/run.py`
 

@@ -1,7 +1,7 @@
 ---
 type: Payload
 title: Starlink V3
-description: The satellite whose unit mass converts an observed count into a payload figure.
+description: Historical satellite-mass estimates and the limits of converting counts into cargo mass.
 tags: [starlink, spacex, payload, derived]
 
 sources:
@@ -41,7 +41,7 @@ feeds:
 
 # Starlink V3
 
-The satellite Starship exists to launch, and the unit that makes its payload measurable from the outside.
+Starship delivers these satellites, but a satellite count needs a supported mass for the flown variant before it can establish delivered cargo mass.
 
 ## The unit mass is derived, not published
 
