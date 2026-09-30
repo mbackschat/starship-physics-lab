@@ -143,6 +143,10 @@ CHAPTERS: tuple[Chapter, ...] = (
         12, "Fleet", "Fleet data",
         "How does every rocket here actually compare?", Section.REFERENCE,
     ),
+    Chapter(
+        13, "Completed_launches", "Completed launches",
+        "What did a launch demonstrate, and what remains unknown?", Section.REFERENCE,
+    ),
 )
 
 REPOSITORY_URL = "https://github.com/mbackschat/starship-physics-lab"

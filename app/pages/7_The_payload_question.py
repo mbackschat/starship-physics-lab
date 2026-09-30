@@ -19,9 +19,11 @@ from components.shell import (
 
 from labbook.casestudy import ESTIMATES, PayloadPoint, payload_curve
 from labbook.charts import payload_against_dry_mass
+from labbook.fleet import recovery_frame
 from labbook.sharing import collect, read_number, write_state
 from labbook.tables import Col, table
 from labbook.units import Quantity
+from rocketry.vehicle import LEO_MISSION_DELTA_V
 
 page(
     "7 · The payload question",
@@ -91,12 +93,19 @@ if st.query_params.get("dry") != _shared["dry"]:
 nearest = payload_curve(library(), "starship_v3", [float(chosen)])[0]
 
 one, two, three, four = st.columns(4)
-one.metric("Reaches orbit", formatter.mass(nearest.mass_in_orbit_t, digits=0))
+one.metric("Modelled orbital mass at capacity", formatter.mass(nearest.mass_in_orbit_t, digits=0))
 two.metric("The ship itself", formatter.mass(nearest.dry_mass_t, digits=0))
 three.metric(
     "Propellant to land", formatter.mass(nearest.analysis.stages[-1].recovery_reserve_t, digits=0)
 )
-four.metric("Left for cargo", formatter.mass(nearest.payload_t, digits=1))
+four.metric("Modelled cargo capacity", formatter.mass(nearest.payload_t, digits=1))
+st.caption(
+    f"Model variant: {lib.vehicle('starship_v3').name}. "
+    f"Reference LEO budget: {formatter.velocity(LEO_MISSION_DELTA_V, digits=0)}. "
+    f"Model recovery: {recovery_frame(lib, 'starship_v3')}. "
+    f"Claim orbit: {lib.vehicle('starship_v3').payload_reference_orbit}. "
+    "These are capacity calculations, not Flight 14's delivered cargo."
+)
 
 if nearest.payload_t < 0:
     st.error(
@@ -106,12 +115,13 @@ if nearest.payload_t < 0:
     )
 elif nearest.payload_t >= 100:
     st.success(
-        f"At {formatter.mass(nearest.dry_mass_t, digits=0)} empty, the 100 tonne claim holds.",
+        f"At {formatter.mass(nearest.dry_mass_t, digits=0)} empty, this model permits "
+        "the 100 tonne claim under these assumptions.",
         icon="✅",
     )
 else:
     st.info(
-        f"At {formatter.mass(nearest.dry_mass_t, digits=0)} empty, it carries "
+        f"At {formatter.mass(nearest.dry_mass_t, digits=0)} empty, the model allows "
         f"{formatter.mass(nearest.payload_t, digits=0)}, not the 100 tonnes claimed.",
         icon="ℹ️",
     )

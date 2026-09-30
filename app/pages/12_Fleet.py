@@ -33,7 +33,7 @@ from labbook.fleet import (
 from labbook.tables import Col, table
 from labbook.visuals import rocket_cutaway
 from rocketry.ascent import AscentResult, simulate
-from rocketry.vehicle import analyse
+from rocketry.vehicle import LEO_MISSION_DELTA_V, analyse
 
 page("12 · Fleet data", "Every rocket this project models, and how it flies, in one table.")
 formatter = sidebar()
@@ -42,11 +42,15 @@ lib = library()
 
 st.markdown(
     """
-Each row is a whole launch: the vehicle is analysed, solved for payload, then
-flown from the pad to engine cutoff. **Every number on this page is computed
-from [`data/`](https://github.com/mbackschat/starship-physics-lab/tree/main/data),
-not typed in**, which is why the modelled payload and the operator's claim can
-disagree in front of you.
+**Claimed capacity** is a published capability or a thought experiment's target.
+**Modelled capacity** is the solver's largest cargo for its mission budget.
+Neither column is a particular flight's **delivered cargo**.
+
+Each row identifies the vehicle variant, the claim's reference orbit and every
+stage's modelled recovery mode. Unspecified orbit details remain unspecified.
+The ascent simulation carries the claimed load; its path and cutoff speed are
+separate from the solved capacity. All inputs come from
+[`data/`](https://github.com/mbackschat/starship-physics-lab/tree/main/data).
 """
 )
 
@@ -125,7 +129,8 @@ else:
     st.markdown(table(shown, columns), unsafe_allow_html=False)
     st.caption(
         f"{len(shown)} of {len(rows())} vehicles. "
-        "Payload modelled is solved against a 9,404 m/s mission budget. "
+        f"Modelled capacity uses a {formatter.velocity(LEO_MISSION_DELTA_V, digits=0)} "
+        "reference LEO mission budget, not the individual flight's measured orbit. "
         "Speed at cutoff comes from the flown simulation, so it is what is left "
         "after gravity, air and steering have taken their cut."
     )
@@ -196,10 +201,14 @@ if shown:
 
     with figures:
         one, two, three, four = st.columns(4)
-        one.metric("On the pad", formatter.mass(row.liftoff_t, digits=0))
-        two.metric("Payload modelled", formatter.mass(row.payload_solved_t, digits=1))
+        one.metric("Simulation cargo (claim)", formatter.mass(row.payload_claimed_t, digits=1))
+        two.metric("Modelled cargo capacity", formatter.mass(row.payload_solved_t, digits=1))
         three.metric("Speed at cutoff", formatter.velocity(row.cutoff_speed_ms, digits=0))
         four.metric("Lost to losses", formatter.percent(row.loss_fraction))
+        st.caption(
+            f"Variant: {row.name}. Claim orbit: {row.claim_reference_orbit}. "
+            f"Model recovery: {row.model_recovery}."
+        )
 
         st.plotly_chart(
             trajectory(
@@ -261,13 +270,14 @@ st.divider()
 why(
     "Why does the modelled payload disagree with the claim?",
     """
-Because the claim is what is being tested, not what is being assumed.
+Because a capacity claim and a model result are different kinds of evidence.
 
 Every row solves the same question the same way: hold the mission fixed at the
 velocity it takes to reach low Earth orbit, and ask what payload the vehicle can
 carry to it. Where that lands within a few per cent of the published figure, the
-method is working. Where it does not, the reason is worth knowing rather than
-hiding.
+method may be consistent with that claim. First check the orbit and recovery
+frame: a close numerical match does not establish that they describe the same
+mission. Where it differs, the reason is worth investigating.
 
 Three reasons show up here. A vehicle whose boosters burn **alongside** the core
 is flown as a sequence of stages and comes out flattered. A vehicle flying an
@@ -298,5 +308,6 @@ try_this(
 )
 
 chapter_link(3)
+chapter_link(13)
 
 chapter_footer(12)

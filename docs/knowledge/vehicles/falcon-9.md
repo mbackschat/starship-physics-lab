@@ -36,8 +36,13 @@ feeds:
   - target: data/vehicles.yaml#falcon9_droneship
     asserts:
       payload_leo_t: 17.5
+      payload_reference_orbit: LEO, 28.5°; altitude unspecified
       staging_speed_kmh: 8000.0
       fairing_t: 1.9
+  - target: data/vehicles.yaml#falcon9_expendable
+    asserts:
+      payload_leo_t: 22.8
+      payload_reference_orbit: LEO, 28.5°; altitude unspecified
 ---
 
 # Falcon 9 Block 5

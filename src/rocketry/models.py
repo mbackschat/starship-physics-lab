@@ -220,6 +220,7 @@ class Vehicle(Sourced):
     fairing_t: float = Field(default=0.0, ge=0)
     payload_leo_t: float | None = None
     payload_claim_provenance: Provenance = Provenance.PUBLISHED
+    payload_reference_orbit: str = "LEO; altitude/inclination unspecified"
     launch_latitude_deg: float = 0.0
     launch_site: str = ""
     staging_speed_kmh: float = 0.0

@@ -48,6 +48,7 @@ falcon9_droneship:
   stages: [falcon9_stage1, falcon9_stage2]
   fairing_t: 1.9
   payload_leo_t: 17.5
+  payload_reference_orbit: LEO, 28.5°; altitude unspecified
   payload_claim_provenance: published
   launch_latitude_deg: 28.5
   launch_site: Cape Canaveral, Florida
@@ -66,6 +67,7 @@ falcon9_expendable:
   stages: [falcon9_stage1_expendable, falcon9_stage2]
   fairing_t: 1.9
   payload_leo_t: 22.8
+  payload_reference_orbit: LEO, 28.5°; altitude unspecified
   payload_claim_provenance: published
   launch_latitude_deg: 28.5
   launch_site: Cape Canaveral, Florida
@@ -115,6 +117,7 @@ space_shuttle:
   stages: [shuttle_srb_pair, shuttle_orbiter_et]
   fairing_t: 0.0
   payload_leo_t: 27.5
+  payload_reference_orbit: LEO, 204 km; inclination unspecified
   payload_claim_provenance: published
   launch_latitude_deg: 28.5
   launch_site: Kennedy Space Center, Florida
@@ -218,6 +221,7 @@ saturn_v:
   stages: [saturn_v_s_ic, saturn_v_s_ii, saturn_v_s_ivb]
   fairing_t: 0.0
   payload_leo_t: 140.0
+  payload_reference_orbit: LEO, 185 km; inclination unspecified
   payload_claim_provenance: published
   launch_latitude_deg: 28.5
   launch_site: Kennedy Space Center, Florida
@@ -254,6 +258,7 @@ long_march_10b:
   stages: [long_march_10b_stage1, long_march_10b_stage2]
   fairing_t: 2.0
   payload_leo_t: 16.0
+  payload_reference_orbit: LEO, 200 km; inclination unspecified
   payload_claim_provenance: published
   launch_latitude_deg: 19.6
   launch_site: Wenchang, Hainan

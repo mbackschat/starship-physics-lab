@@ -35,6 +35,8 @@ class FleetRow:
         payload_claimed_t: The operator's published figure, tonnes.
         payload_solved_t: What this model says it can carry, tonnes.
         payload_error: Solved minus claimed, as a fraction of claimed.
+        claim_reference_orbit: The claim's published orbit, including missing dimensions.
+        model_recovery: Recovery mode of each modelled stage, not a flight outcome.
         staging_speed_ms: Speed at first separation, m/s. None if it never
             stages.
         staging_altitude_km: Height at first separation, km. None if it never
@@ -64,6 +66,8 @@ class FleetRow:
     payload_claimed_t: float
     payload_solved_t: float
     payload_error: float
+    claim_reference_orbit: str
+    model_recovery: str
     staging_speed_ms: float | None
     staging_altitude_km: float | None
     cutoff_speed_ms: float
@@ -88,16 +92,18 @@ class FleetRow:
 
 CORE_COLUMNS: tuple[Col, ...] = (
     Col("name", "Vehicle"),
-    Col("liftoff_t", "Liftoff", Quantity.MASS, digits=0),
-    Col("payload_claimed_t", "Payload claimed", Quantity.MASS, digits=1),
-    Col("payload_solved_t", "Payload modelled", Quantity.MASS, digits=1),
-    Col("staging_speed_ms", "Stages at", Quantity.VELOCITY, digits=0),
+    Col("payload_claimed_t", "Claimed capacity", Quantity.MASS, digits=1),
+    Col("payload_solved_t", "Modelled capacity", Quantity.MASS, digits=1),
+    Col("claim_reference_orbit", "Claim reference orbit"),
+    Col("model_recovery", "Model recovery"),
     Col("cutoff_speed_ms", "Speed at cutoff", Quantity.VELOCITY, digits=0),
     Col("loss_fraction", "Lost to losses", Quantity.PERCENT),
 )
 """The seven a reader can hold in their head at once."""
 
 EXTRA_COLUMNS: tuple[Col, ...] = (
+    Col("liftoff_t", "Simulation liftoff", Quantity.MASS, digits=0),
+    Col("staging_speed_ms", "Stages at", Quantity.VELOCITY, digits=0),
     Col("operator", "Operator"),
     Col("category", "Kind"),
     Col("payload_error", "Model vs claim", Quantity.PERCENT),
@@ -209,6 +215,8 @@ def _row(library: Library, key: str, settings: AscentSettings) -> FleetRow:
         payload_claimed_t=claimed,
         payload_solved_t=solved,
         payload_error=(solved - claimed) / claimed if claimed else 0.0,
+        claim_reference_orbit=vehicle.payload_reference_orbit,
+        model_recovery=recovery_frame(library, key),
         staging_speed_ms=separation.speed_ms if separation else None,
         staging_altitude_km=separation.altitude_m / 1000.0 if separation else None,
         cutoff_speed_ms=flight.final_speed,
@@ -224,4 +232,13 @@ def _row(library: Library, key: str, settings: AscentSettings) -> FleetRow:
         first_stage_share=analysis.first_stage_share,
         crashed=flight.crashed,
         limits="; ".join(limit_for(x).label for x in vehicle.modelling_limits),
+    )
+
+
+def recovery_frame(library: Library, key: str) -> str:
+    """Name each modelled stage's recovery mode separately from observed recovery."""
+    return "; ".join(
+        f"Stage {index}: "
+        f"{stage.recovery.mode.value.replace('_', ' ') if stage.recovery else 'expendable'}"
+        for index, stage in enumerate(library.stages_of(key), start=1)
     )

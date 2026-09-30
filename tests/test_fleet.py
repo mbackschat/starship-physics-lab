@@ -36,6 +36,14 @@ def groups(lib):
 
 
 class TestTheRows:
+    def test_claim_orbit_and_recovery_belong_to_each_variant(self, rows):
+        recovered = next(row for row in rows if row.key == "falcon9_droneship")
+        expendable = next(row for row in rows if row.key == "falcon9_expendable")
+        assert recovered.claim_reference_orbit == expendable.claim_reference_orbit
+        assert "28.5" in recovered.claim_reference_orbit
+        assert "droneship" in recovered.model_recovery
+        assert "expendable" in expendable.model_recovery
+
     def test_every_vehicle_with_a_claim_appears(self, lib, rows):
         expected = {key for key, v in lib.vehicles.items() if v.payload_leo_t is not None}
         assert {row.key for row in rows} == expected

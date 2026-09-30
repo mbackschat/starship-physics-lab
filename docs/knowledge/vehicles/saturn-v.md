@@ -24,6 +24,7 @@ feeds:
   - target: data/vehicles.yaml#saturn_v
     asserts:
       payload_leo_t: 140.0
+      payload_reference_orbit: LEO, 185 km; inclination unspecified
 ---
 
 # Saturn V

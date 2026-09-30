@@ -89,7 +89,7 @@ def sidebar() -> Formatter:
             icon=":material/code:",
             width="stretch",
         )
-        st.caption("Every number here is computed by code you can read.")
+        st.caption("Sources and calculations you can inspect.")
         st.divider()
         choice = st.radio(
             "Units",

@@ -14,7 +14,7 @@ It began with [an article on Golem.de](https://www.golem.de/news/spacex-wie-das-
 
 **The question remains relevant after Flight 14.** On 28 September 2026 Starship delivered satellites to orbit for the first time. SpaceX has not published their total cargo mass, and neither stage returned for reuse, so this does not settle whether the reusable configuration can carry 100 tonnes. The [postflight comparison](studies/flight-14-comparison/finding.md) separates that milestone from maximum capacity and assesses the preserved [August prediction](studies/flight-14-prediction/finding.md).
 
-This is not a lecture with sliders bolted on. Every number on every page runs through a real, tested physics engine. Move one and watch it propagate.
+This is not a lecture with sliders bolted on. Every model result runs through a tested physics engine. Move an input and watch it propagate; launch observations and capability claims retain their sources and qualifications.
 
 The [launch evidence guide](docs/knowledge/concepts/launch-evidence.md) connects completed Starship, Spectrum, Zhuque-3 and Pallas-1 flights to the physics and explains how to compare observations with models. Their [vehicle records](docs/knowledge/index.md) broaden the reference material; simulation presets require supported stage inputs and a comparable mission before their outputs can be trusted. Launch examples are dated snapshots, with no upcoming-flight calendar to maintain.
 
@@ -53,7 +53,8 @@ No install, no sign-up, no server. The whole thing runs in your browser.
 - **Where a launch's velocity goes.** Roughly a fifth never becomes speed at all.
 - **What reuse costs.** Super Heavy carries 330 tonnes of propellant to orbit purely so it can come home again.
 - **Whether Starship can carry 100 tonnes.** At capacity, the model puts about 300 t in orbit under its chosen mission budget and recovery reserves. Whether 40 t or 100 t of that is cargo depends on the ship's unpublished dry mass. The app hands you that slider rather than the answer.
-- **How every rocket here compares side by side.** Every vehicle in the library, solved for payload and then flown from the pad, in one filterable table.
+- **How every rocket here compares side by side.** Compare claimed and modelled capacities with their reference orbit, vehicle variant and each stage's recovery mode. The simulated ascent carries the claimed load; its path is distinct from the capacity calculation.
+- **What a completed launch demonstrates.** Choose a dated launch example, inspect observed outcomes, sourced capability claims and missing inputs, then open the related experiment. A vehicle can have an evidence record before it has enough inputs for a simulator preset.
 
 Units switch between metric and US customary anywhere, in the app and in generated reports.
 
