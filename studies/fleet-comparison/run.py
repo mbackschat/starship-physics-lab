@@ -12,7 +12,7 @@ Out:  studies/fleet-comparison/out/fleet.{md,csv}, fleet-full.{md,csv}
 from dataclasses import asdict
 
 from labbook import beside, save_data, save_table, table
-from labbook.fleet import CORE_COLUMNS, EXTRA_COLUMNS, fleet
+from labbook.fleet import CORE_COLUMNS, EXTRA_COLUMNS, FRAME_COLUMNS, fleet
 from labbook.units import METRIC
 from rocketry.library import load
 
@@ -22,7 +22,7 @@ rows = fleet(load())
 
 summary = table(
     rows,
-    list(CORE_COLUMNS),
+    [*CORE_COLUMNS, *FRAME_COLUMNS],
     formatter=FORMATTER,
     title="Every vehicle in the library, solved and flown",
 )

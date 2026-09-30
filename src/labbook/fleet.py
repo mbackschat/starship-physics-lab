@@ -97,9 +97,14 @@ CORE_COLUMNS: tuple[Col, ...] = (
 )
 """The capacity comparison; mission frames accompany the selected vehicle."""
 
-EXTRA_COLUMNS: tuple[Col, ...] = (
+FRAME_COLUMNS: tuple[Col, ...] = (
     Col("claim_reference_orbit", "Claim reference orbit"),
     Col("model_recovery", "Model recovery"),
+)
+"""Standalone summaries need the mission context the app supplies beside its selection."""
+
+EXTRA_COLUMNS: tuple[Col, ...] = (
+    *FRAME_COLUMNS,
     Col("cutoff_speed_ms", "Speed at cutoff", Quantity.VELOCITY, digits=0),
     Col("loss_fraction", "Lost to losses", Quantity.PERCENT),
     Col("liftoff_t", "Simulation liftoff", Quantity.MASS, digits=0),
