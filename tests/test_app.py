@@ -79,6 +79,13 @@ def test_home_qualifies_the_capacity_boundary_for_real_launches():
     assert "maximum reusable payload" in text
 
 
+def test_home_uses_completed_launches_without_an_upcoming_flight_watchlist():
+    app = run(ENTRYPOINT)
+    text = " ".join(block.value for block in app.markdown)
+    assert "Starship Flight 14" in text
+    assert "upcoming flights" not in text.lower()
+
+
 @pytest.mark.parametrize("chapter", ["7_The_payload_question.py", "10_Fact_check.py"])
 def test_case_study_distinguishes_orbital_delivery_from_capacity(chapter):
     app = run(APP / "pages" / chapter)

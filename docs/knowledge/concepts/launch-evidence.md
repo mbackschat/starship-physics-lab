@@ -5,7 +5,7 @@ description: Connect launch milestones to physical constraints without confusing
 tags: [physics, launches, evidence, payload, recovery]
 sources:
   - id: spacex-f14
-    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    resource: ../../../raw/2026-09-30-spacex-flight-14-research-notes.md
     title: SpaceX Flight 14 operator recap
     last_modified: 2026-09-30
   - id: isar-f2
@@ -50,12 +50,12 @@ These observations come from the [SpaceX recap](https://www.spacex.com/launches/
 
 **Capacity boundary versus a particular flight.** The Starship dry-mass sweep solves the largest cargo meeting a chosen velocity budget with specified reserves. Its nearly constant arriving mass is a property of that calculation. With less cargo, a flight can cut off earlier and retain additional propellant. Its observed insertion mass need not equal the solved boundary. The [postflight comparison](../../../studies/flight-14-comparison/finding.md) records this correction to the original prediction explicitly.
 
-## What to watch on upcoming flights
+## How to compare a completed launch with a model
 
-For Starship, look for published cargo mass, the actual target orbit, engine performance, recovery attempts and eventual reflight. More delivered mass would constrain capacity; successful recovery would answer a different part of the reusable-system claim. An engine-out success is useful evidence about that flight's margin, not proof that any payload or engine-loss combination will work.
+Establish the vehicle configuration, documented cargo mass, destination and recovery mode. Identify which measurements are missing, and separate what was planned from what occurred. An engine-out success is evidence about that flight's margin, not proof that every payload or engine-loss combination will work.
 
-For Spectrum, further customer missions can establish repeatability and orbital flexibility. For Zhuque-3, the next decisive reuse evidence is flight of recovered hardware; specifications for a proposed upgrade must remain separate. For Pallas-1, Galactic Energy's [development update](https://www.galactic-energy.cn/index.php/En/Show/cid/24/aid/277) identifies staged recovery work beyond the debut. Landing tests and orbital launches answer different questions.
+Keep ascent, orbital delivery, recovery and reflight as separate observations. Pallas-1's [postflight account](https://www.galactic-energy.cn/index.php/En/Show/cid/24/aid/277), for example, describes an orbital debut with upper-stage passivation and deorbit; the booster was not recovered. Landing tests and orbital launches answer different questions.
 
-This is an evidence watchlist dated 30 September 2026. The reviewed operator updates do not establish confirmed dates for all these next tests. Check the linked mission updates before treating a planning date as a scheduled flight, and compare the eventual outcome with the recorded plan.
+These examples are a dated research snapshot. The lab explains physical relationships and completed launch evidence; it does not maintain an upcoming-flight calendar.
 
 The broader purpose is to explain what determines a rocket's performance and to test those explanations against observations. The Golem article remains a sourced case study; neither agreement with it nor disagreement with it is the lab's goal.

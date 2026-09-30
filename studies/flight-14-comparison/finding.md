@@ -26,7 +26,7 @@ A burn duration and scalar speed change in a news report also do not provide an 
 
 Update the public framing to reflect observed orbital delivery and the limits of comparing it with capacity. Keep the reader's dry-mass slider, the range of outcomes and both article and operator claims. A future documented payload can rule out a modelled ceiling when its mission and configuration match; a low test load cannot validate a ceiling. A demonstrated 100 t on a comparable reusable mission would answer the immediate empirical question, while the teaching model would still explain its sensitivity to mass and staging.
 
-The [launch evidence guide](../../docs/knowledge/concepts/launch-evidence.md) extends that approach to Spectrum, Zhuque-3 and Pallas-1 and identifies what upcoming flights could establish. Add supported vehicle models as their inputs become available; do not infer missing stage masses merely to reproduce a provider's capacity claim.
+The [launch evidence guide](../../docs/knowledge/concepts/launch-evidence.md) extends that approach to the completed Spectrum, Zhuque-3 and Pallas-1 flights. Add supported vehicle models as their inputs become available; do not infer missing stage masses merely to reproduce a provider's capacity claim. An upcoming-flight calendar is excluded from the project.
 
 ## Assumptions and reproduction
 

@@ -98,7 +98,7 @@ Use the lab to explore why rockets stage, what recovery costs and how a change
 in mass changes the cargo they can carry. Then ask what a real launch tells us
 about those assumptions.
 
-**Recent launch evidence, checked on 30 September 2026:**
+**Launch examples, checked on 30 September 2026:**
 
 - [Starship Flight 14](https://www.spacex.com/launches/starship-flight-14)
   delivered satellites to orbit. Its maximum reusable payload remains unresolved.
@@ -109,9 +109,9 @@ about those assumptions.
   demonstrated booster recovery. Landing and flying the same stage again are
   separate milestones.
 
-For upcoming flights, look for the cargo mass and destination, the recovery
-mode, and whether recovered hardware actually flies again. Those observations
-answer different questions; a launch date alone does not settle them.
+To compare a completed launch with a model, check the cargo mass and
+destination, the recovery mode, and whether recovered hardware has flown
+again. Those observations answer different questions.
 """
 )
 compare, recover = st.columns(2)

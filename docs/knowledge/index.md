@@ -46,7 +46,7 @@ The physics, in the order it builds. These back the chapters rather than the lib
 | [concepts/propellant-choices.md](concepts/propellant-choices.md) | Kerolox, methalox, hydrolox, and why the most efficient loses | |
 | [concepts/reentry-and-scaling.md](concepts/reentry-and-scaling.md) | The square-cube law, and the exponent that swings V4 by nine | |
 | [concepts/starlink-v3.md](concepts/starlink-v3.md) | Historical unit-mass estimate and why Flight 14's cargo mass remains unknown | `flights.yaml#12`, `flights.yaml#13` |
-| [concepts/launch-evidence.md](concepts/launch-evidence.md) | What launches prove, their physical consequences and evidence to watch on upcoming flights | |
+| [concepts/launch-evidence.md](concepts/launch-evidence.md) | What completed launches prove and how to compare their evidence with a model | |
 
 ## Not yet covered
 

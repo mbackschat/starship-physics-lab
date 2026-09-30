@@ -5,23 +5,23 @@ description: First orbital satellite delivery, with unpublished cargo mass and n
 tags: [starship, flight-test, block-3, starlink, orbital]
 sources:
   - id: spacex-f14
-    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    resource: ../../../raw/2026-09-30-spacex-flight-14-research-notes.md
     title: SpaceX Flight 14 operator recap
     last_modified: 2026-09-30
   - id: golem-f14
-    resource: ../../../raw/2026-09-30-golem-starship-flight-14.md
+    resource: ../../../raw/2026-09-30-golem-starship-flight-14-research-notes.md
     title: Golem Flight 14 report and evening update
     last_modified: 2026-09-30
   - id: ars-f14
-    resource: ../../../raw/2026-09-30-ars-starship-flight-14.md
+    resource: ../../../raw/2026-09-30-ars-starship-flight-14-research-notes.md
     title: Ars Technica orbital delivery report
     last_modified: 2026-09-30
   - id: golem-plan
-    resource: ../../../raw/2026-09-30-golem-starship-preflight.md
+    resource: ../../../raw/2026-09-30-golem-starship-preflight-research-notes.md
     title: Revised preflight plan, both pages
     last_modified: 2026-09-30
   - id: spiegel-f14
-    resource: ../../../raw/2026-09-30-spiegel-starship-falcon9.md
+    resource: ../../../raw/2026-09-30-spiegel-starship-falcon9-research-notes.md
     title: SPIEGEL analysis of orbital delivery and Falcon 9 transition
     last_modified: 2026-09-30
 generated: {by: codex, at: 2026-09-30T00:00:00Z}
@@ -48,6 +48,8 @@ feeds:
 ## What flew
 
 Both stages were scheduled to splash down; the earlier tower-catch intention in the August capture was superseded. The ship lost a vacuum engine during ascent, compensated with a longer burn of its other engines, and reached orbit after a separate sea-level-engine relight. It later deorbited early and splashed down north of Hawaii. It broke apart after splashdown; no stage returned for reuse.
+
+The recap confirms contact with all deployed satellites through optical links, ground antennas and user terminals. Checkout and orbit raising precede customer operations: deployment and contact do not by themselves establish completed commissioning. The shortened coast also means the original long-duration mission plan was not fully flown.
 
 SpaceX says the booster exhausted its main-tank oxygen during the planned boostback test and deliberately activated flight termination after landing-burn shutdown. Its destruction must not be described as evidence of an unplanned terminal failure. The recap distinguishes engines that shut down during ascent from engines that did not relight; secondary reports' simple failure counts obscure that distinction.
 

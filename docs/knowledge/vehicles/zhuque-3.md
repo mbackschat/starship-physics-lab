@@ -4,16 +4,24 @@ title: Zhuque-3
 description: An orbital methalox launcher with demonstrated downrange recovery and unresolved calibration inputs.
 tags: [zhuque-3, landspace, methalox, recovery]
 sources:
+  - id: landspace-y2
+    resource: ../../../raw/2026-09-30-landspace-zhuque3-y2.md
+    title: LandSpace Zhuque-3 Y2 mission report
+    last_modified: 2026-09-30
+  - id: landspace-products
+    resource: ../../../raw/2026-09-30-landspace-product-specifications.md
+    title: LandSpace current product specifications
+    last_modified: 2026-09-30
   - id: xinhua-zq3
     resource: ../../../raw/2026-09-30-xinhua-zhuque3-y2.md
     title: Xinhua Zhuque-3 Y2 launch and recovery report
     last_modified: 2026-09-30
   - id: golem-zq3
-    resource: ../../../raw/2026-09-30-golem-zhuque3.md
+    resource: ../../../raw/2026-09-30-golem-zhuque3-research-notes.md
     title: Golem Zhuque-3 analysis, all three pages
     last_modified: 2026-09-30
   - id: ars-reuse
-    resource: ../../../raw/2026-09-30-ars-chinese-reuse.md
+    resource: ../../../raw/2026-09-30-ars-chinese-reuse-research-notes.md
     title: Ars Technica Chinese booster recovery report
     last_modified: 2026-09-30
 generated: {by: codex, at: 2026-09-30T00:00:00Z}
@@ -34,6 +42,14 @@ The flown launcher uses methane/oxygen and stainless-steel stages. Its downrange
 The current Zhuque-3 and the proposed Zhuque-3E do not share all performance specifications. Golem's current gross-mass reports disagree, and some vacuum-engine performance is explicitly estimated. Advertised payload also depends on whether recovery is downrange, back at the launch site, or omitted. Do not combine an upgrade's payload claim with today's engine and stage specifications.
 
 All three Golem pages were read, including the engine and nozzle discussion. Their proposed cost and durability advantages over Falcon 9 remain assessments rather than measured fleet economics.
+
+The [current manufacturer product page](https://www.landspace.com/product.html?mao=1) names TQ-12B/TQ-15B engines and a 450 km reference orbit, advertising 21.3 t expendable, 18.3 t with downrange recovery and 12.5 t with return to launch site. Those are configuration-specific claims, not the mass delivered by Y2 or specifications automatically applicable to its A-series engines. Ars's roughly 8 t current recovered-capacity description and Golem's roughly 13–14 t do not establish the same recovery/orbit frame. Their differing current gross masses also remain unresolved.
+
+LandSpace's separate TQ-12A listing gives 293 s sea-level specific impulse versus Golem's 292 s; the difference may reflect rounding or configuration, but the reviewed material does not settle it. Estimates for vacuum performance must retain their qualification.
+
+A landing-engine thrust balance constrains the total mass being supported, including residual propellant. It does not independently determine dry mass. Golem's hover-based mass discussion therefore cannot supply the missing stage dry mass without a residual-propellant estimate.
+
+The [operator Y2 report](https://www.landspace.com/news-detail.html?itemid=76) confirms deployment of Honghu-03 and the completed landing sequence, including powered reentry and landing-leg deployment. It reports changes to return control, thermal protection and landing-engine operation following the first mission. These are useful recovery evidence; they establish neither reflight nor satellite mass.
 
 ## Why it matters here
 

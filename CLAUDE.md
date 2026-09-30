@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-An interactive rocket physics explorer, served as a static site that runs Python in the reader's browser. Its purpose is to explain rocket models and compare them with launch evidence; the original Golem article is one case study, not the boundary of the project. Keep and extend the lab with supported physics and vehicle inputs. [README.md](README.md) is the human-facing pitch; this file is the working brief.
+An interactive rocket physics explorer, served as a static site that runs Python in the reader's browser. Its purpose is to explain rocket models and compare them with completed launch evidence; the original Golem article is one case study, not the boundary of the project. Keep and extend the lab with supported physics and vehicle inputs. Launch examples are dated snapshots; do not add upcoming-flight calendars or schedule tracking, which the user explicitly excluded. [README.md](README.md) is the human-facing pitch; this file is the working brief.
 
 ## Commands
 

@@ -16,7 +16,7 @@ It began with [an article on Golem.de](https://www.golem.de/news/spacex-wie-das-
 
 This is not a lecture with sliders bolted on. Every number on every page runs through a real, tested physics engine. Move one and watch it propagate.
 
-The [launch evidence guide](docs/knowledge/concepts/launch-evidence.md) connects recent Starship, Spectrum, Zhuque-3 and Pallas-1 flights to the physics and explains what to look for on upcoming missions. Their new [vehicle records](docs/knowledge/index.md) broaden the reference material; simulation presets require supported stage inputs and a comparable mission before their outputs can be trusted.
+The [launch evidence guide](docs/knowledge/concepts/launch-evidence.md) connects completed Starship, Spectrum, Zhuque-3 and Pallas-1 flights to the physics and explains how to compare observations with models. Their [vehicle records](docs/knowledge/index.md) broaden the reference material; simulation presets require supported stage inputs and a comparable mission before their outputs can be trusted. Launch examples are dated snapshots, with no upcoming-flight calendar to maintain.
 
 This infographic condenses the article's argument and the independent review into one path, from the rocket equation to the unresolved payload question.
 

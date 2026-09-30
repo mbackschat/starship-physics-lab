@@ -18,7 +18,7 @@ sources:
     title: Rocket Physics Reference, sections 3.2 and 5.2
     last_modified: 2026-08-16
   - id: spacex-f14
-    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    resource: ../../../raw/2026-09-30-spacex-flight-14-research-notes.md
     title: SpaceX Flight 14 operator recap
     last_modified: 2026-09-30
 

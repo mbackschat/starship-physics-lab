@@ -5,6 +5,10 @@ description: The satellite whose unit mass converts an observed count into a pay
 tags: [starlink, spacex, payload, derived]
 
 sources:
+  - id: starlink-operator-specs
+    resource: ../../../raw/2026-09-30-starlink-v3-operator-specifications.md
+    title: Starlink Version 3 operator specifications
+    last_modified: 2026-09-30
   - id: wiki-f12
     resource: ../../../raw/2026-08-16-wikipedia-starship-flight-12.md
     title: Starship flight test 12
@@ -14,11 +18,11 @@ sources:
     title: Starship flight test 13
     last_modified: 2026-08-16
   - id: spacex-f14
-    resource: ../../../raw/2026-09-30-spacex-flight-14.md
+    resource: ../../../raw/2026-09-30-spacex-flight-14-research-notes.md
     title: SpaceX Flight 14 operator recap
     last_modified: 2026-09-30
   - id: ars-f14
-    resource: ../../../raw/2026-09-30-ars-starship-flight-14.md
+    resource: ../../../raw/2026-09-30-ars-starship-flight-14-research-notes.md
     title: Ars Technica Flight 14 report
     last_modified: 2026-09-30
 
@@ -58,7 +62,11 @@ Marked `derived` rather than `published` for exactly this reason. It is arithmet
 
 The earlier statement that satellite count alone would discriminate between dry-mass estimates was too strong. A known delivered mass gives a lower bound on capability; a lightly loaded test flight cannot establish maximum capability. The [postflight study](../../../studies/flight-14-comparison/finding.md) applies that distinction to the [pre-registration](../../../studies/flight-14-prediction/finding.md).
 
-## What would weaken this
+## Network capacity is a different quantity
+
+The [operator specifications](https://starlink.com/ls/updates/starlink-version-3-satellites) advertise 1 Tbps downlink and 160 Gbps uplink per V3 satellite, with six 400 Gbps optical links. These are aggregate network capabilities, not speeds guaranteed to an individual terminal. The advertised roughly twentyfold capacity per Starship launch is a design comparison, not a measured outcome of Flight 14. The same page describes larger solar arrays, antennas and modem capability but supplies no satellite mass; communications performance cannot fill the manifest's missing mass field.
+
+## What could invalidate the historical mass estimate
 
 **A change in the satellite itself.** Revisions or variant differences would invalidate applying an earlier average to a later satellite count. Consistent historical quotients do not prove stable masses across flights or establish the current variant's mass.
 
