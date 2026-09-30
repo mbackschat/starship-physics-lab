@@ -12,6 +12,7 @@ booting properly removes it while also covering the links themselves.
 """
 
 import ast
+import json
 import sys
 from pathlib import Path
 
@@ -84,6 +85,54 @@ def test_home_uses_completed_launches_without_an_upcoming_flight_watchlist():
     text = " ".join(block.value for block in app.markdown)
     assert "Starship Flight 14" in text
     assert "upcoming flights" not in text.lower()
+
+
+def test_completed_launch_selection_keeps_unknown_mass_and_links_to_experiments():
+    app = run(APP / "pages" / "13_Completed_launches.py")
+    assert app.metric[0].value == "Unknown"
+    assert "26 operational" in " ".join(item.value for item in app.markdown)
+    app.selectbox(key="c13.launch").set_value("spectrum_f2").run()
+    assert not app.exception
+    assert app.metric[0].value == "Unknown"
+    text = " ".join(item.value for item in app.markdown)
+    assert "all customer payloads" in text
+    assert "stage mass" in " ".join(item.value for item in app.info).lower()
+
+
+def test_weighing_residuals_move_dry_mass_without_changing_total():
+    app = run(APP / "pages" / "6_Weighing_Starship.py")
+    total = next(item.value for item in app.metric if item.label == "Inferred post-burn total")
+    dry = next(item.value for item in app.metric if item.label == "Implied empty weight")
+    app.slider(key="c6.residual").set_value(60.0).run()
+    assert (
+        next(item.value for item in app.metric if item.label == "Inferred post-burn total") == total
+    )
+    assert next(item.value for item in app.metric if item.label == "Implied empty weight") != dry
+    assert "m_residual" in " ".join(item.value for item in app.code)
+    figure = json.loads(app.get("plotly_chart")[0].proto.spec)
+    masses = [trace["x"][0] for trace in figure["data"]]
+    assert masses[1] == 60.0
+    assert sum(masses) == pytest.approx(float(total.replace(" t", "").replace(",", "")), abs=0.5)
+    assert "measurement, not an estimate" not in " ".join(item.value for item in app.markdown)
+
+
+def test_impossible_residuals_explain_the_fix_without_a_negative_dry_mass():
+    app = run(APP / "pages" / "6_Weighing_Starship.py")
+    app.slider(key="c6.residual").set_value(300.0).run()
+    assert not app.exception
+    assert any("reduce" in item.value.lower() for item in app.error)
+    assert not any(item.label == "Implied empty weight" for item in app.metric)
+
+
+def test_payload_and_fleet_separate_capacity_from_delivered_cargo():
+    payload = run(APP / "pages" / "7_The_payload_question.py")
+    assert any(item.label == "Modelled cargo capacity" for item in payload.metric)
+    assert any("recovery" in item.value.lower() for item in payload.caption)
+    fleet = run(APP / "pages" / "12_Fleet.py")
+    text = " ".join(item.value for item in fleet.markdown)
+    assert "Claim reference orbit" in text
+    assert "Model recovery" in text
+    assert "delivered cargo" in text.lower()
 
 
 @pytest.mark.parametrize("chapter", ["7_The_payload_question.py", "10_Fact_check.py"])

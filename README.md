@@ -53,6 +53,7 @@ No install, no sign-up, no server. The whole thing runs in your browser.
 - **Where a launch's velocity goes.** Roughly a fifth never becomes speed at all.
 - **What reuse costs.** Super Heavy carries 330 tonnes of propellant to orbit purely so it can come home again.
 - **Whether Starship can carry 100 tonnes.** At capacity, the model puts about 300 t in orbit under its chosen mission budget and recovery reserves. Whether 40 t or 100 t of that is cargo depends on the ship's unpublished dry mass. The app hands you that slider rather than the answer.
+- **How residual fuel changes a weight estimate.** Split the inferred post-burn mass into dry vehicle and remaining propellant, with a worked equation and a chart that keeps the total fixed. Impossible assumptions explain what to change.
 - **How every rocket here compares side by side.** Compare claimed and modelled capacities with their reference orbit, vehicle variant and each stage's recovery mode. The simulated ascent carries the claimed load; its path is distinct from the capacity calculation.
 - **What a completed launch demonstrates.** Choose a dated launch example, inspect observed outcomes, sourced capability claims and missing inputs, then open the related experiment. A vehicle can have an evidence record before it has enough inputs for a simulator preset.
 

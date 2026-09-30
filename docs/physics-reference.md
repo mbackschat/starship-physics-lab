@@ -200,6 +200,8 @@ I recomputed every number in the article in Python. Full results below, condense
 
 ### 3.2 Weighing Starship from the 14 s relight
 
+The app's relight example is an inference under engine assumptions, not an independent weighing. Its flow calculation uses the article's 250 tf on a 327 s sea-level-equivalent basis, while the rocket equation uses 350 s for that engine firing in vacuum. Calling 250 tf the actual vacuum thrust would imply a different mass flow. The derived result is post-burn total mass; subtracting residual propellant to infer dry mass assumes no cargo remains aboard. A residual at or above the inferred total is physically impossible for a positive-mass vehicle. The article's hover-based 200–250 t assessment is not a strict lower bound established by a roughly 180 tf throttle limit.
+
 | Article claim | My result | Verdict |
 |---|---|---|
 | 14 s full-thrust burn = 10.7 t propellant | 10.70 t | OK |

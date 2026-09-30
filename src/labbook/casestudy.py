@@ -52,7 +52,12 @@ class Weighing:
 
         Returns:
             Implied dry mass, tonnes.
+
+        Raises:
+            ValueError: If residual propellant is negative or leaves no positive dry mass.
         """
+        if not 0 <= residual_t < self.mass_after_t:
+            raise ValueError("residual propellant must leave a positive dry vehicle mass")
         return self.mass_after_t - residual_t
 
     def burn_seconds(self, thrust_tf: float, engine_isp: float) -> float:

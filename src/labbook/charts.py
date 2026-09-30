@@ -256,6 +256,7 @@ def mass_breakdown(
     mode: Mode = Mode.LIGHT,
     title: str = "What a rocket is made of",
     subtitle: str = "",
+    series_labels: dict[Series, str] | None = None,
 ) -> go.Figure:
     """Stacked horizontal bars splitting each vehicle into its parts.
 
@@ -268,23 +269,25 @@ def mass_breakdown(
         mode: Light or dark surface.
         title: Chart title.
         subtitle: Optional second line under the title.
+        series_labels: More specific labels without changing the quantity's colour.
 
     Returns:
         The figure.
     """
     figure = go.Figure()
     for series, values in components.items():
+        label = (series_labels or {}).get(series, series.label)
         figure.add_trace(
             go.Bar(
                 y=list(labels),
                 x=formatter.values(list(values), Quantity.MASS),
-                name=series.label,
+                name=label,
                 orientation="h",
                 marker={
                     "color": colour(series, mode),
                     "line": {"color": SURFACE[mode], "width": 2},
                 },
-                hovertemplate=f"{series.label}: %{{x:,.0f}}<extra></extra>",
+                hovertemplate=f"{label}: %{{x:,.0f}}<extra></extra>",
             )
         )
     # Plotly puts the first category at the bottom of a horizontal bar chart,

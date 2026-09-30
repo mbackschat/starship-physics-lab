@@ -34,6 +34,19 @@ def rows():
 
 @pytest.mark.parametrize("mode", list(Mode))
 class TestBothThemes:
+    def test_residual_label_keeps_its_colour_without_claiming_all_is_recovery(self, mode):
+        label = "Assumed residual propellant"
+        figure = mass_breakdown(
+            ["After the burn"],
+            {Series.STRUCTURE: [220.0], Series.RECOVERY: [40.0]},
+            series_labels={Series.RECOVERY: label},
+            mode=mode,
+        )
+        residual = figure.data[1]
+        assert residual.name == label
+        assert label in residual.hovertemplate
+        assert residual.marker.color == colour(Series.RECOVERY, mode)
+
     def test_the_surface_matches_the_theme(self, rows, mode):
         figure = mass_breakdown([r.label for r in rows], as_series(rows), mode=mode)
         assert figure.layout.paper_bgcolor == SURFACE[mode]

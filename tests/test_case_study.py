@@ -21,7 +21,13 @@ def lib():
 
 
 class TestWeighingFromABurn:
-    """The article's method: measure a vehicle from an observed burn."""
+    """The article's method: infer a vehicle's mass from an observed burn."""
+
+    @pytest.mark.parametrize("residual", [-1.0, 259.5, 300.0])
+    def test_residual_must_leave_a_positive_dry_vehicle(self, residual):
+        result = weigh_from_burn(propellant_t=10.7, delta_v=138.9, isp=350)
+        with pytest.raises(ValueError, match="residual"):
+            result.dry_mass_t(residual)
 
     def test_reproduces_the_articles_bracket(self):
         low = weigh_from_burn(propellant_t=10.0, delta_v=138.9, isp=350)

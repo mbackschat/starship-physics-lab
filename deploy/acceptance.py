@@ -34,6 +34,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from labbook.navigation import CHAPTERS as REGISTRY
+from labbook.navigation import chapter as lookup_chapter
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "deploy" / "site"
@@ -534,6 +535,48 @@ def check_dark_mode(page: Page, base: str, failures: list[str]) -> None:
         page.emulate_media(color_scheme="light")
 
 
+def check_launch_examples(page: Page, base: str, failures: list[str]) -> None:
+    """Changing a completed example must show its evidence and preserve unknown cargo."""
+    print("8. completed launch selection changes the evidence")
+    boot(page, base + lookup_chapter(13).slug)
+    page.get_by_test_id("stSelectbox").get_by_role("combobox").click()
+    page.get_by_role("option", name="Zhuque-3 Y2", exact=True).click()
+    page.wait_for_timeout(SETTLE_MS)
+    cargo = page.get_by_test_id("stMetricValue").first.inner_text().strip()
+    if "Honghu-03" not in page.locator("body").inner_text() or cargo != "Unknown":
+        failures.append("launch selection failed to show Zhuque-3 with unknown delivered cargo")
+        return
+    page.get_by_text("Advertised capacities and their reference frames", exact=True).click()
+    table = page.locator("table").first.inner_text()
+    if not all(value in table for value in ("21.3 t", "18.3 t", "12.5 t", "450 km", "B-engine")):
+        failures.append("advertised capacities lost their units or orbit/variant frame")
+        return
+    print("   ok       Zhuque-3 cargo stays unknown; sourced capability claims retain their frames")
+
+
+def check_weighing_split(page: Page, base: str, failures: list[str]) -> None:
+    """A residual assumption changes the split while preserving inferred total mass."""
+    print("9. residual propellant changes dry mass, not the inferred total")
+    boot(page, base + lookup_chapter(6).slug)
+    total = page.get_by_test_id("stMetric").filter(
+        has=page.get_by_text("Inferred post-burn total", exact=True)
+    ).get_by_test_id("stMetricValue")
+    started = total.inner_text()
+    plot = page.locator(".js-plotly-plot").first
+    before = plot.evaluate("plot => plot.data.map(trace => Number(trace.x[0]))")
+    _nudge(page, 3, times=20)
+    after = plot.evaluate("plot => plot.data.map(trace => Number(trace.x[0]))")
+    if (
+        total.inner_text() != started
+        or after[0] >= before[0]
+        or after[1] <= before[1]
+        or abs(sum(after) - sum(before)) > 1e-6
+    ):
+        failures.append("residual slider failed the total = dry + residual mass invariant")
+        return
+    print("   ok       chart and metric preserve total mass while the split changes")
+
+
 def main() -> int:
     """Run every check against a local build or the deployed site.
 
@@ -567,6 +610,8 @@ def main() -> int:
                 check_drawings,
                 check_reset,
                 check_dark_mode,
+                check_launch_examples,
+                check_weighing_split,
             ):
                 check(page, base, failures)
                 print()
