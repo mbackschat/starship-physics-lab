@@ -135,6 +135,8 @@ Show `Δv = vₑ · ln(m₀ / m_f)` beside four equal speed steps with exponenti
 
 Caption: **Equal speed steps. Exponentially more propellant.**
 
+Illustration lock: one tank represents 1 t. Use the same tank icon and visual scale in all groups, with exactly 1, 3, 7 and 15 separate tanks. Bottom-to-top rows are 1; 2 + 1; 4 + 3; and 5 + 4 + 3 + 2 + 1. Keep white gaps so every complete tank can be counted at README size.
+
 ### 3. Starship stages early
 
 Header: **STARSHIP STAGES EARLY**
@@ -203,13 +205,13 @@ Footer: **Source: Golem.de article + independent Starship Physics Lab model**
 
 ## Generation record
 
-**Rendering status:** the September 30 copy edit is complete and accepted under the requested illustration-preservation constraint; the inherited pictogram-count limitation is recorded below. The PNG and AVIF have both been replaced and verified.
+**Rendering status:** the September 30 copy edit and subsequent panel 2 tank correction are complete. The current PNG and AVIF show exactly 1, 3, 7 and 15 matching tank icons; the inherited pictogram-count limitation is resolved. Accepted text and the overall layout are preserved.
 
 - Accepted archival master: [starship-staging-infographic.png](images/starship-staging-infographic.png)
 - Accepted browser derivative: [starship-staging-infographic.avif](images/starship-staging-infographic.avif)
 - September 2 generation mode (historical): built-in image generation, followed by one targeted correction.
 - Accepted dimensions: 1024 × 1536 pixels for the PNG and AVIF.
-- Current AVIF delivery: 109,740 bytes, quality 55, speed 0, YUV444, successful decode at the source dimensions and DSSIM 0.00483675, below the 0.006 quality ceiling and 150,000-byte delivery ceiling. Exact hashes and export details are recorded below.
+- Current AVIF delivery: 112,320 bytes, quality 55, speed 0, YUV444, successful decode at the source dimensions and DSSIM 0.00495701, below the 0.006 quality ceiling and 150,000-byte delivery ceiling. Exact hashes and export details are in the tank-correction record below.
 - Provenance: retain the PNG as the archival master; the AVIF derivative does not carry the PNG's embedded C2PA Content Credentials manifest and must be signed separately if derivative provenance becomes a requirement.
 - QA history: the first render omitted recovery propellant from both orbital-mass compositions. The accepted correction added it so the visible parts agree with the ≈300 t total. Preserve that correction in every regeneration.
 
@@ -228,7 +230,7 @@ Exact subtitle: "The rocket equation, one unknown mass, and a 2.2× payload gap"
 Canvas and header: Portrait, approximately 2:3, high resolution, one continuous white sheet, thin rounded black outer border, large bold sans-serif title at top left with a short colored vertical rule, and six panels in two columns and three rows, matching the reference raster. Keep the opposite header corner clean.
 Primary information structure: Use a sequential six-panel storyboard in two columns and three rows as the single dominant layout. Read left to right within each row, then top to bottom. Give every panel one mechanism, comparison, consequence or evidence job. Use black capsule headers, flat technical illustrations, thick dark outlines, rounded panels, short horizontal labels and generous white space.
 Panel 1 exact content: Header "THE LOAD-BEARING UNKNOWN". One bar "≈300 t at modelled capacity". Add two legible captions beside the compositions: "Fixed mission budget and recovery reserves." and "Model scenarios—not measured Flight 14 masses." First composition "220 t dry ship + ≈38 t recovery propellant → 38 t payload". Second composition "160 t dry ship + ≈28 t recovery propellant → 109 t payload". Add a "CONTESTED" badge to the dry-mass assumption. Conclusion "Ship mass and cargo trade almost one for one." Align both compositions and keep recovery propellant visible so each adds to 296–297 t, rounded to ≈300 t.
-Panel 2 exact content: Header "WHY SPEED GETS EXPENSIVE". Formula "Δv = vₑ · ln(m₀ / m_f)". Four equal speed steps with exponentially growing propellant blocks: "1× → 1 t", "2× → 3 t", "3× → 7 t", "4× → 15 t". Caption "Equal speed steps. Exponentially more propellant."
+Panel 2 exact content: Header "WHY SPEED GETS EXPENSIVE". Formula "Δv = vₑ · ln(m₀ / m_f)". Four equal speed steps with exactly 1, 3, 7 and 15 identical, separate tank icons: "1× → 1 t", "2× → 3 t", "3× → 7 t", "4× → 15 t". Bottom-to-top rows: 1; 2 + 1; 4 + 3; 5 + 4 + 3 + 2 + 1. One tank represents 1 t; keep the icon size consistent across groups and gaps visible at README size. Caption "Equal speed steps. Exponentially more propellant."
 Panel 3 exact content: Header "STARSHIP STAGES EARLY". Compare aligned two-stage rockets: "STARSHIP V3", "2.28 : 1", "6,000 km/h" and "FALCON 9", "3.70 : 1", "8,000 km/h". Callout "Super Heavy: 30% of ideal Δv". Conclusion "The ship must do most of the work, and its mass competes with cargo."
 Panel 4 exact content: Header "MOVE THE SPLIT, MOVE THE PAYLOAD". Draw one simple hump-shaped staging sweep from "6,000 km/h" to "16,000 km/h". Mark "6,000 km/h (current)" and "≈11,500 km/h (optimum)". Primary badge "2.2× PAYLOAD AT OPTIMUM". Secondary badge "10,000 km/h redesign: ≈110 t". Note "Controlled sweep and redesign use related, not identical, assumptions." Do not present the controlled sweep and redesign as the same calculation.
 Panel 5 exact content: Header "REUSE IS PAID FOR UPHILL". Split "3,650 t propellant" into "3,320 t ascent" and "≈330 t return". Label the return path "1,800 m/s boostback" and "600 m/s landing". Beside it show a ship tank "≈38 t deorbit + landing".
@@ -265,7 +267,9 @@ Accuracy locks: Keep every unit attached. Mark the 220 t dry mass as contested r
 Avoid: no copied composition, logo, wordmark, watermark, gradients, blurred shadows, photorealism, glossy 3D art, decorative space scenery, unsupported claim, loaded verdict, tiny paragraph, invented label, duplicated text, random arrow or ambiguous connector.
 ```
 
-+### Accepted copy edit — 2026-09-30
+### Accepted copy edit — 2026-09-30
+
+This records the copy-edit acceptance at commit `e8ea523a26860bbd42e60db6fe7b9a82aeb5377e`; its measurements and illustration limitation are historical. The subsequent tank-correction record below owns the current file hashes and export measurements.
 
 - Tool/mode: built-in `image_gen.imagegen`, reference-based editing with `transparent_background=false`; one initial edit and three focused corrections. The tool did not expose a model version or seed.
 - Editing reference: the September 2 PNG at repository commit `98e0c3f7af1e1f7849f553254ec7dd5e057dfe53`, SHA-256 `8b98061dce1366786672bdfac6a31a28d2a8e138aa92dc2b0fe6a4f763b1e494`. Its exact pixels remain recoverable from Git history; the original prompt above is historical.
@@ -273,7 +277,7 @@ Avoid: no copied composition, logo, wordmark, watermark, gradients, blurred shad
 - Accepted candidate: v4, copied unchanged into the PNG master after complete text, visual and reduced-size review. No programmatic retouching was used; ImageMagick crops and resized copies were inspection aids only.
 - Accepted layout accommodation: panel 1 is slightly taller and panel 3 begins slightly lower to fit the two assumption captions at readable size. The opaque canvas, two-column/three-row topology, illustrations, palette, title, numerical labels, recovery reserves and CONTESTED badge remain.
 - Previous export, retained as history: 96,791 bytes, DSSIM 0.00450725, SHA-256 `f9349f6c7acb421ba02d6292d834301962bc61cb9a950cc73b48e5df58cb6893`; these measurements describe the replaced September 2 AVIF.
-- Current export: default `web-compact`, quality 55, speed 0, YUV444, no scaling. The helper passed its byte ceiling, decode, dimension and DSSIM gates before replacing the stale sibling. A separate `avifdec` run confirmed 1024 × 1536, 8-bit YUV444 and no alpha; the decoded image was visually inspected at 830 px width.
+- Copy-edit export (historical): default `web-compact`, quality 55, speed 0, YUV444, no scaling. The helper passed its byte ceiling, decode, dimension and DSSIM gates before replacing the stale sibling. A separate `avifdec` run confirmed 1024 × 1536, 8-bit YUV444 and no alpha; the decoded image was visually inspected at 830 px width.
 
 | Accepted file | Dimensions | Bytes | SHA-256 | DSSIM against PNG |
 |---|---|---:|---|---:|
@@ -303,7 +307,7 @@ OCR used macOS Vision `VNRecognizeTextRequest` with accurate recognition, Englis
 | Relationships and identity | Mass labels remain paired with their colored keys; comparisons and stage-separation guides retain their meaning; chart markers and recovery connectors still terminate at the intended objects. No new semantic arrows, claim, logo or watermark. |
 | Reduced-size reading | PNG inspected at 830 px (desktop README content width) and 640 px widths. Title, six headers, assumptions, conclusion, numerical values, units and small reserve/axis labels remain readable at these sizes. Decoded AVIF also inspected at 830 px. |
 
-**Inherited illustration limitation:** the reference's tank pictograms are not literal counts for the last two ladder steps: the “3× → 7 t” group draws five tanks, and “4× → 15 t” draws fourteen. The requested numerical labels and equation remain correct. The illustrations were deliberately preserved under the user's explicit constraint; this copy-edit acceptance does not certify those pictogram counts. A separate illustration correction would be needed to make one tank consistently represent one tonne.
+**Inherited illustration limitation at copy-edit acceptance (subsequently resolved):** the reference's tank pictograms were not literal counts for the last two ladder steps: the “3× → 7 t” group drew five tanks, and “4× → 15 t” drew fourteen. The requested numerical labels and equation were correct. Those illustrations were deliberately preserved under the copy-edit request's explicit constraint. The subsequent authorized tank correction below makes one tank consistently represent one tonne.
 
 | Candidate | SHA-256 | QA disposition |
 |---|---|---|
@@ -375,6 +379,65 @@ Do not move or rewrite ANY text or illustration. This is only a rounded-border r
 Preserve the entire lower-right panel 6 without modification, especially exact correction values “2,380 m/s, not 2,428”, “22–25 t burn; 30 t is a padded reserve”, and “0.766 g vs 0.704 g at T+40 s”, and its arithmetic badge. Preserve every other panel, all exact text, captions, units, numbers, CONTESTED, recovery propellant, arrows, title, subtitle, footer, bottom model-scope conclusion and reliability note. Opaque 1024 × 1536 canvas. No new content or artifacts.
 ```
 
+### Accepted tank pictogram correction — 2026-09-30
+
+- Scope: correct only panel 2's tank pictograms, preserve the accepted copy, numerical labels, other illustrations and six-panel layout, and remove the stray `+` before the preceding “Accepted copy edit” heading. No physics input, value or provenance label changed.
+- Reference: PNG at commit `e8ea523a26860bbd42e60db6fe7b9a82aeb5377e`, SHA-256 `74e474c05cccf6a655cfaf5b6acd4db9ac552d4471e39f67741db1a35571d6b5`; its pixels remain recoverable from Git. A local reference and candidate are retained in `/private/tmp/starship-tank-qa/`.
+- Tool/mode: built-in `image_gen.imagegen`, reference-based editing with `transparent_background=false`. One candidate was generated and accepted after QA; no further correction was needed. The tool did not expose a model version or seed. No programmatic retouching was used.
+- Accepted PNG: copied unchanged from `exec-96407c4d-1829-4c8a-8783-26dfad6a3cc4.png` in `/Users/mbackschat/.codex/generated_images/01a0f20c-159a-7572-8e06-0fba198dca92/`.
+- Export: the shared helper's default `web-compact` profile, quality 55, speed 0, YUV444, unchanged dimensions, successful decode and DSSIM 0.00495701. The output is 112,320 bytes, below the 150,000-byte ceiling; DSSIM is below 0.006. A separate `avifdec` run confirmed 1024 × 1536, 8-bit YUV444 and absent alpha.
+
+| Current accepted file | Dimensions | Bytes | SHA-256 | DSSIM against PNG |
+|---|---|---:|---|---:|
+| [PNG archival master](images/starship-staging-infographic.png) | 1024 × 1536, opaque | 1,908,652 | `dd95df0ae9e393ae112cfa0dbf47e8605947aced07cf70344576e8271d086872` | — |
+| [AVIF browser derivative](images/starship-staging-infographic.avif) | 1024 × 1536, opaque | 112,320 | `8a40d81f35ee0a39595b79b740edd52f32f321836a052a41b3bde73cff2d2779` | 0.00495701 |
+
+Exact export command, run from the repository root:
+
+```sh
+/Users/mbackschat/Projects/coding-setup/skills/infographic-bytebytego-style/scripts/png-to-avif --force docs/images/starship-staging-infographic.png
+```
+
+#### Actual tank-count and preservation QA
+
+Counts were verified visually in an enlarged panel 2 crop and then rechecked in the full poster at 1024 px, 830 px and 640 px widths. Every tank is complete and separated from its neighbors by visible white gaps. The same sky-blue cylindrical symbol, dark outline, oval top, internal seams and visual scale recur across all groups; quantity is encoded by count rather than icon size.
+
+| Existing label | Rows observed, bottom to top | Count observed |
+|---|---|---:|
+| 1× → 1 t | 1 | 1 |
+| 2× → 3 t | 2 + 1 | 3 |
+| 3× → 7 t | 4 + 3 | 7 |
+| 4× → 15 t | 5 + 4 + 3 + 2 + 1 | 15 |
+
+The counts, matching icons and labels remain clear at both README review widths. The decoded AVIF was inspected again at 830 px and in an enlarged panel 2 crop; all four counts remained correct and the gaps stayed visible.
+
+OCR used the same local macOS Vision `VNRecognizeTextRequest` method as the preceding copy edit: accurate English recognition with language correction disabled. The candidate's text was compared region by region against the September 30 manifest and the accepted reference, followed by a complete visual audit of the title, subtitle, six panels, conclusion and footer. An OCR-only “JUUUE” detection was located on the fifteen-tank group's bottom row and rejected visually as a false text detection. OCR's “prope lant” was checked in an enlarged panel 1 crop and confirmed to be the intact word “propellant”; omitted punctuation and the usual mathematical-glyph recognition differences were also resolved against the pixels.
+
+All accepted text and numerical values were retained, including the two model-scenario captions, CONTESTED badge, both recovery reserves, staging sweep/redesign distinction, arithmetic badge, three correction examples, conditional performance-model conclusion and reliability note. Panel positions, other illustrations and connector meanings remain; no new label, claim, arrow, logo or watermark was added. The inherited five-versus-seven and fourteen-versus-fifteen illustration discrepancies are resolved. No unresolved QA limitation remains for this correction.
+
+#### Tank-correction repository verification
+
+Required checks passed for this correction: `uv run ruff check .`, `uv run mypy`, `uv run pytest` (646 passed, one freshness test deselected, 33.18 s) and `uv run python deploy/acceptance.py --local` (all checks passed). The browser run used `PYTHONUNBUFFERED=1` and completed without a retry or changed deadline. Verification retained `UV_CACHE_DIR=/private/tmp/starship-uv-cache` and outside-sandbox access for the required localhost, package and browser operations. After updating the record, lint/types and the agent-configuration checks were rerun; `git diff --check` was clean. No application code or physics input changed.
+
+#### Actual submitted tank edit prompt
+
+```text
+Use case: infographic-diagram. Edit target and sole reference: /Users/mbackschat/Projects/starship-physics-lab/docs/images/starship-staging-infographic.png, the accepted 1024 × 1536 Starship infographic.
+
+Correct ONLY the blue tank pictograms in panel 2 (upper right), in the area below the four existing labels and above their black baselines. Each tank represents exactly one tonne. Use ONE identical small sky-blue cylindrical tank icon, with the same height, width, dark outline, oval top and internal seams, repeated throughout all four groups. Keep each icon separate with white gaps; no overlapping, merged, hidden or partial tanks. Approximately 20 × 26 pixels per tank leaves enough space for all groups and keeps their counts clear.
+
+Exact group counts and arrangements, left to right:
+- Under unchanged label “1× → 1 t”: exactly ONE tank, one bottom-row tank.
+- Under unchanged label “2× → 3 t”: exactly THREE tanks, two in the bottom row and one centered above.
+- Under unchanged label “3× → 7 t”: exactly SEVEN tanks, four in the bottom row and three centered above. Count 4 + 3 = 7.
+- Under unchanged label “4× → 15 t”: exactly FIFTEEN tanks in five centered rows: five bottom, four above, three above, two above, one at the top. Count 5 + 4 + 3 + 2 + 1 = 15.
+Align the bottom of each group to the existing shared baselines near y=505. Keep every tank below the labels near y=329. Use the same icon dimensions in all groups, so tank count carries the comparison rather than tank size. Keep the existing dashed group dividers, baselines and surrounding white space.
+
+Preserve exactly ALL accepted text, numerical labels, units, equations, captions, badges and typography everywhere. Do not rewrite any text, even in panel 2. Preserve panel 2 header “WHY SPEED GETS EXPENSIVE”, Δv = vₑ · ln(m₀ / m_f), labels 1× → 1 t, 2× → 3 t, 3× → 7 t, 4× → 15 t, and caption “Equal speed steps. Exponentially more propellant.” Preserve all other illustrations, all other panels, the repaired panel 1 border and its captions, CONTESTED, all recovery reserves, staging chart and all its markers and labels, panel 6's ARITHMETIC CHECKED · ASSUMPTIONS REMAIN badge and correction rows, bottom performance-model conclusion and engine-reliability note, title, subtitle and footer. Preserve the six-panel layout, positions and opaque 1024 × 1536 canvas, palette and outer border.
+
+Quality gates: visually count exactly 1, 3, 7 and 15 complete IDENTICAL tank icons, in the specified rows. Make the icons and white gaps clear at 830 px and 640 px README display widths. No changes outside the pictograms, no new text, claims, arrows, logos or decorations.
+```
+
 ### External-session update prompt — 2026-09-30 (executed)
 
 ```text
@@ -410,10 +473,11 @@ Update docs/INFOGRAPHICS.md with the actual submitted edit prompt, accepted file
 
 ### Current acceptance checklist
 
-Checked for the September 30 copy edit. The inherited tank-pictogram discrepancy is explicitly retained under the illustration-preservation constraint, as recorded in Actual QA above.
+Checked for the September 30 copy edit and subsequent tank correction. The inherited tank-pictogram discrepancy is resolved; the remaining copy, numerical labels, other illustrations and overall layout have been rechecked.
 
 - [x] The title, subtitle and six panel headers are exact and appear once.
 - [x] Every numerical label retains its unit, sign and provenance status.
+- [x] Panel 2 depicts exactly 1, 3, 7 and 15 matching, separate tanks; the counts remain clear at README size.
 - [x] Both orbital-mass compositions include recovery propellant and agree with the ≈300 t headline.
 - [x] The headline says "at modelled capacity" and both assumption captions remain legible beside the compositions.
 - [x] The conclusion is limited to the performance model, and the engine-reliability scope note is visible.
