@@ -112,6 +112,12 @@ class _PagesHandler(SimpleHTTPRequestHandler):
         """Stay quiet; the checks do the talking."""
 
 
+class _PagesServer(ThreadingHTTPServer):
+    # stlite mounts files concurrently; the default five-slot backlog reset
+    # local fetches during boot on 2026-09-30. Keep room for the mount burst.
+    request_queue_size = 128
+
+
 def serve(directory: Path) -> tuple[str, ThreadingHTTPServer]:
     """Start a Pages-alike server on a free port.
 
@@ -124,7 +130,7 @@ def serve(directory: Path) -> tuple[str, ThreadingHTTPServer]:
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
-    server = ThreadingHTTPServer(
+    server = _PagesServer(
         ("127.0.0.1", port), partial(_PagesHandler, directory=str(directory))
     )
     threading.Thread(target=server.serve_forever, daemon=True).start()
